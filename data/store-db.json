@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:59.807Z",
+  "updatedAt": "2026-12-25T23:11:01.886Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,20 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-kitchen-deluxe",
-      "name": "مطبخ الأطفال الكبير المودرن (طقم متكامل)",
-      "categoryId": "dolls-kitchens",
-      "price": 890,
-      "oldPrice": 1050,
-      "stock": 8,
-      "featured": true,
-      "description": "مطبخ ألعاب كبير باللون الأبيض والأسود مع أواني حمراء وفرن وحوض عملي لساعات من اللعب الممتع.",
-      "image": "/src/assets/images/cat_dolls_kitchen_1798236706143.jpg",
-      "visualType": "photo",
-      "badge": "حجم جامبو",
-      "createdAt": "2026-12-09T10:00:00.000Z"
-    },
     {
       "id": "prod-doll-collector",
       "name": "عروسة أميرة فاخرة بعلبة عرض كبيرة",
