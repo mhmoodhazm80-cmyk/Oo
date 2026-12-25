@@ -1,21 +1,21 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { useState } from 'react';
-import { CATEGORIES } from '../shared/constants.ts';
-import type { Product } from '../shared/types.ts';
+import type { Category, Product } from '../shared/types.ts';
 import { CategoryVisual } from './CategoryVisual.tsx';
 
 interface ProductModalProps {
   product: Product | null;
+  categories: Category[];
   onClose: () => void;
   onAddToCart: (product: Product, quantity: number) => void;
 }
 
-export function ProductModal({ product, onClose, onAddToCart }: ProductModalProps) {
+export function ProductModal({ product, categories, onClose, onAddToCart }: ProductModalProps) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const category = product ? CATEGORIES.find((c) => c.id === product.categoryId) : null;
+  const category = product ? categories.find((c) => c.id === product.categoryId) : null;
 
   const handleAdd = () => {
     if (!product) return;

@@ -12,6 +12,8 @@ export interface StorefrontPayload {
   categories: Category[];
   products: Product[];
   settings: StoreSettings;
+  cacheVersion?: string;
+  updatedAt?: string;
   sync: PublicSyncStatus;
 }
 
@@ -44,10 +46,18 @@ export interface AdminAuthState {
 }
 
 export interface AdminDashboardPayload {
+  categories: Category[];
   products: Product[];
   orders: Order[];
   settings: StoreSettings;
+  cacheVersion?: string;
   sync: PublicSyncStatus;
+}
+
+export interface UploadImageResponse {
+  filename: string;
+  url: string;
+  bytes: number;
 }
 
 async function parseJson<T>(res: Response): Promise<T> {
@@ -67,7 +77,9 @@ function authHeaders(token: string | null): Record<string, string> {
 }
 
 export async function fetchStorefront(): Promise<StorefrontPayload> {
-  const res = await fetch('/api/storefront');
+  const res = await fetch(`/api/storefront?t=${Date.now()}`, {
+    cache: 'no-store',
+  });
   return parseJson<StorefrontPayload>(res);
 }
 
@@ -81,8 +93,9 @@ export async function submitOrder(input: CreateOrderInput): Promise<CreateOrderR
 }
 
 export async function trackOrder(code: string, phone: string): Promise<TrackOrderResponse> {
-  const res = await fetch('/api/orders/track', {
+  const res = await fetch(`/api/orders/track?t=${Date.now()}`, {
     method: 'POST',
+    cache: 'no-store',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code, phone }),
   });
@@ -90,7 +103,9 @@ export async function trackOrder(code: string, phone: string): Promise<TrackOrde
 }
 
 export async function fetchAdminAuthState(): Promise<AdminAuthState> {
-  const res = await fetch('/api/admin/auth-state');
+  const res = await fetch(`/api/admin/auth-state?t=${Date.now()}`, {
+    cache: 'no-store',
+  });
   return parseJson<AdminAuthState>(res);
 }
 
@@ -120,10 +135,59 @@ export async function logoutAdmin(token: string | null): Promise<void> {
 }
 
 export async function fetchAdminDashboard(token: string): Promise<AdminDashboardPayload> {
-  const res = await fetch('/api/admin/dashboard', {
+  const res = await fetch(`/api/admin/dashboard?t=${Date.now()}`, {
+    cache: 'no-store',
     headers: authHeaders(token),
   });
   return parseJson<AdminDashboardPayload>(res);
+}
+
+export async function uploadCompressedImage(
+  token: string,
+  dataUrl: string
+): Promise<UploadImageResponse> {
+  const res = await fetch('/api/admin/upload-image', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify({ dataUrl }),
+  });
+  return parseJson<UploadImageResponse>(res);
+}
+
+export async function createAdminCategory(
+  token: string,
+  payload: Partial<Category>
+): Promise<{ category: Category; sync: PublicSyncStatus }> {
+  const res = await fetch('/api/admin/categories', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
+
+export async function updateAdminCategory(
+  token: string,
+  id: string,
+  payload: Partial<Category>
+): Promise<{ category: Category; sync: PublicSyncStatus }> {
+  const res = await fetch(`/api/admin/categories/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: authHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
+
+export async function deleteAdminCategory(
+  token: string,
+  id: string
+): Promise<{ ok: boolean; sync: PublicSyncStatus }> {
+  const res = await fetch(`/api/admin/categories/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: authHeaders(token),
+  });
+  return parseJson(res);
 }
 
 export async function createAdminProduct(
@@ -162,12 +226,44 @@ export async function deleteAdminProduct(
   return parseJson(res);
 }
 
+export async function createManualAdminOrder(
+  token: string,
+  payload: {
+    customerName: string;
+    phone: string;
+    address: string;
+    zoneId: ShippingZoneId;
+    itemsText: string;
+    subtotal: number;
+    shippingFee: number;
+    stage: OrderStage;
+    estimatedPrepMinutes: number;
+    estimatedDays: number;
+    estimatedDeliveryDate: string;
+    shippingCompany: string;
+    shippingCompanyNotes: string;
+    prepMessage: string;
+    walletConfirmed: boolean;
+  }
+): Promise<{ order: Order; sync: PublicSyncStatus }> {
+  const res = await fetch('/api/admin/orders', {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
+
 export async function updateAdminOrder(
   token: string,
   code: string,
   payload: {
     stage?: OrderStage;
     estimatedPrepMinutes?: number;
+    estimatedDays?: number;
+    estimatedDeliveryDate?: string;
+    shippingCompany?: string;
+    shippingCompanyNotes?: string;
     shippingFee?: number;
     prepMessage?: string;
     walletConfirmed?: boolean;
@@ -206,8 +302,23 @@ export async function updateAdminSettings(
 
 export async function triggerManualGitHubSync(
   token: string
-): Promise<{ sync: PublicSyncStatus; productsCount: number; ordersCount: number }> {
+): Promise<{
+  sync: PublicSyncStatus;
+  categoriesCount: number;
+  productsCount: number;
+  ordersCount: number;
+}> {
   const res = await fetch('/api/admin/sync', {
+    method: 'POST',
+    headers: authHeaders(token),
+  });
+  return parseJson(res);
+}
+
+export async function triggerClearCache(
+  token: string
+): Promise<{ ok: boolean; sync: PublicSyncStatus }> {
+  const res = await fetch('/api/admin/clear-cache', {
     method: 'POST',
     headers: authHeaders(token),
   });

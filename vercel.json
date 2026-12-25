@@ -7,7 +7,15 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/((?!api/|admin\\.html).*)",
       "destination": "/index.html"
     }
   ]

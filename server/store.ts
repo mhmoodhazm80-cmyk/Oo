@@ -1,16 +1,26 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { createInitialDatabase } from '../src/shared/constants.ts';
+import { createInitialDatabase, DEFAULT_SITE_CONTENT } from '../src/shared/constants.ts';
 import type { PublicSyncStatus, StoreDatabase } from '../src/shared/types.ts';
 
 const REPO_PATTERN = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
+const MEDIA_FILENAME_PATTERN = /^[a-z0-9_-]{4,28}\.(webp|jpg|jpeg|png)$/;
+
+const MIME_BY_EXT: Record<string, string> = {
+  webp: 'image/webp',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+};
 
 interface GitHubConfig {
   token: string;
   repo: string;
   branch: string;
   dbPath: string;
+  uploadsDir: string;
 }
 
 function sanitizeDbPath(raw: string | undefined): string {
@@ -27,24 +37,32 @@ function getGitHubConfig(): GitHubConfig | null {
   const branchRaw = (process.env.GITHUB_BRANCH || 'main').trim();
   const branch = BRANCH_PATTERN.test(branchRaw) && !branchRaw.includes('..') ? branchRaw : 'main';
   const dbPath = sanitizeDbPath(process.env.GITHUB_DB_PATH);
+  const dbDir = path.posix.dirname(dbPath);
+  const uploadsDir = dbDir === '.' ? 'uploads' : `${dbDir}/uploads`;
 
   if (!token || !repo || !REPO_PATTERN.test(repo)) {
     return null;
   }
 
-  return { token, repo, branch, dbPath };
+  return { token, repo, branch, dbPath, uploadsDir };
 }
 
-function getLocalFilePath(): { baseDir: string; resolvedFile: string; relativePath: string } {
+function getLocalDirs(): {
+  baseDir: string;
+  uploadsDir: string;
+  resolvedFile: string;
+  relativePath: string;
+} {
   const rootDir = process.env.VERCEL ? '/tmp' : process.cwd();
   const baseDir = path.resolve(rootDir, 'data');
+  const uploadsDir = path.resolve(baseDir, 'uploads');
   const relativePath = sanitizeDbPath(process.env.GITHUB_DB_PATH);
   const fileName = path.basename(relativePath);
   const resolvedFile = path.resolve(baseDir, fileName);
   if (!resolvedFile.startsWith(baseDir + path.sep)) {
     throw new Error('Invalid local database path.');
   }
-  return { baseDir, resolvedFile, relativePath };
+  return { baseDir, uploadsDir, resolvedFile, relativePath };
 }
 
 let cachedDb: StoreDatabase | null = null;
@@ -52,11 +70,16 @@ let cachedSha: string | null = null;
 let lastSyncedAt: string | null = null;
 let lastError: string | null = null;
 let writeQueue: Promise<unknown> = Promise.resolve();
+const mediaCache = new Map<string, { buffer: Buffer; mime: string }>();
 
 function mergeWithDefaults(parsed: Partial<StoreDatabase>): StoreDatabase {
   const fallback = createInitialDatabase();
   return {
     version: typeof parsed.version === 'number' ? parsed.version : fallback.version,
+    cacheVersion:
+      typeof parsed.cacheVersion === 'string' && parsed.cacheVersion
+        ? parsed.cacheVersion
+        : String(Date.now()),
     updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : fallback.updatedAt,
     settings: {
       ...fallback.settings,
@@ -65,7 +88,12 @@ function mergeWithDefaults(parsed: Partial<StoreDatabase>): StoreDatabase {
         ...fallback.settings.shippingFees,
         ...(parsed.settings?.shippingFees || {}),
       },
+      content: {
+        ...DEFAULT_SITE_CONTENT,
+        ...(parsed.settings?.content || {}),
+      },
     },
+    categories: Array.isArray(parsed.categories) ? parsed.categories : fallback.categories,
     products: Array.isArray(parsed.products) ? parsed.products : fallback.products,
     orders: Array.isArray(parsed.orders) ? parsed.orders : fallback.orders,
     adminAuth: parsed.adminAuth ?? null,
@@ -76,16 +104,18 @@ async function fetchFromGitHub(
   cfg: GitHubConfig
 ): Promise<{ db: StoreDatabase | null; sha: string | null }> {
   const encodedPath = cfg.dbPath.split('/').map(encodeURIComponent).join('/');
+  // Bust GitHub API intermediary cache with timestamp query param
   const url = `https://api.github.com/repos/${cfg.repo}/contents/${encodedPath}?ref=${encodeURIComponent(
     cfg.branch
-  )}`;
+  )}&_t=${Date.now()}`;
 
   const res = await fetch(url, {
+    cache: 'no-store',
     headers: {
       Accept: 'application/vnd.github+json',
       Authorization: `Bearer ${cfg.token}`,
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'mostafa-magic-store',
+      'User-Agent': 'mustafa-story-store',
     },
   });
 
@@ -134,7 +164,7 @@ async function commitToGitHub(
       Authorization: `Bearer ${cfg.token}`,
       'X-GitHub-Api-Version': '2022-11-28',
       'Content-Type': 'application/json',
-      'User-Agent': 'mostafa-magic-store',
+      'User-Agent': 'mustafa-story-store',
     },
     body: JSON.stringify(body),
   });
@@ -153,7 +183,7 @@ async function commitToGitHub(
 }
 
 async function readLocalDb(): Promise<StoreDatabase> {
-  const { baseDir, resolvedFile } = getLocalFilePath();
+  const { baseDir, resolvedFile } = getLocalDirs();
   await fs.mkdir(baseDir, { recursive: true });
   try {
     const raw = await fs.readFile(resolvedFile, 'utf8');
@@ -166,9 +196,12 @@ async function readLocalDb(): Promise<StoreDatabase> {
 }
 
 async function writeLocalDb(db: StoreDatabase): Promise<void> {
-  const { baseDir, resolvedFile } = getLocalFilePath();
+  const { baseDir, resolvedFile } = getLocalDirs();
   await fs.mkdir(baseDir, { recursive: true });
-  const tempFile = path.resolve(baseDir, `.tmp-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+  const tempFile = path.resolve(
+    baseDir,
+    `.tmp-${Date.now()}-${Math.random().toString(16).slice(2)}.json`
+  );
   if (!tempFile.startsWith(baseDir + path.sep)) {
     throw new Error('Invalid temporary database path.');
   }
@@ -186,10 +219,17 @@ export function getPublicSyncStatus(): PublicSyncStatus {
     dbPath: sanitizeDbPath(process.env.GITHUB_DB_PATH),
     lastSyncedAt,
     lastError,
+    cacheVersion: cachedDb?.cacheVersion || undefined,
   };
 }
 
-export async function readDatabase(forceRefresh = false): Promise<StoreDatabase> {
+export function clearMemoryCache(): void {
+  cachedDb = null;
+  cachedSha = null;
+  mediaCache.clear();
+}
+
+export async function readDatabase(forceRefresh = true): Promise<StoreDatabase> {
   if (cachedDb && !forceRefresh) {
     return cachedDb;
   }
@@ -207,7 +247,7 @@ export async function readDatabase(forceRefresh = false): Promise<StoreDatabase>
           cfg,
           initial,
           sha,
-          'Initialize Mostafa Magic store database'
+          'Initialize mustafa story store database'
         );
         cachedDb = initial;
         cachedSha = newSha;
@@ -217,16 +257,14 @@ export async function readDatabase(forceRefresh = false): Promise<StoreDatabase>
       return cachedDb;
     } catch (err) {
       lastError = err instanceof Error ? err.message : 'GitHub sync error';
-      // Fall back to cached or local store so the storefront remains available
-      if (cachedDb) {
-        return cachedDb;
-      }
+      if (cachedDb) return cachedDb;
       const localDb = await readLocalDb();
       cachedDb = localDb;
       return localDb;
     }
   }
 
+  // Always re-read local file on forceRefresh so deletes/updates reflect immediately
   const localDb = await readLocalDb();
   cachedDb = localDb;
   lastSyncedAt = new Date().toISOString();
@@ -236,7 +274,7 @@ export async function readDatabase(forceRefresh = false): Promise<StoreDatabase>
 
 export async function mutateDatabase<T>(
   mutator: (db: StoreDatabase) => T | Promise<T>,
-  commitMessage = 'Update Mostafa Magic store database'
+  commitMessage = 'Update mustafa story store database'
 ): Promise<T> {
   const run = async (): Promise<T> => {
     const cfg = getGitHubConfig();
@@ -249,13 +287,13 @@ export async function mutateDatabase<T>(
         const current = fresh.db ? mergeWithDefaults(fresh.db) : createInitialDatabase();
         const result = await mutator(current);
         current.updatedAt = new Date().toISOString();
+        current.cacheVersion = String(Date.now());
         try {
           const nextSha = await commitToGitHub(cfg, current, fresh.sha, commitMessage);
           cachedDb = current;
           cachedSha = nextSha;
           lastSyncedAt = new Date().toISOString();
           lastError = null;
-          // Mirror locally for resilience
           await writeLocalDb(current).catch(() => {});
           return result;
         } catch (err) {
@@ -269,9 +307,10 @@ export async function mutateDatabase<T>(
       }
     }
 
-    const localDb = cachedDb ? mergeWithDefaults(cachedDb) : await readLocalDb();
+    const localDb = await readLocalDb();
     const result = await mutator(localDb);
     localDb.updatedAt = new Date().toISOString();
+    localDb.cacheVersion = String(Date.now());
     await writeLocalDb(localDb);
     cachedDb = localDb;
     lastSyncedAt = new Date().toISOString();
@@ -284,39 +323,128 @@ export async function mutateDatabase<T>(
   return task;
 }
 
-export async function forceSyncWithGitHub(): Promise<PublicSyncStatus> {
-  const cfg = getGitHubConfig();
-  if (!cfg) {
-    await readDatabase(true);
+export async function forceSyncWithGitHub(bumpCacheVersion = false): Promise<PublicSyncStatus> {
+  clearMemoryCache();
+  if (bumpCacheVersion) {
+    await mutateDatabase((db) => {
+      db.cacheVersion = String(Date.now());
+    }, 'Bump cache version and sync');
     return getPublicSyncStatus();
   }
-
-  try {
-    const { db, sha } = await fetchFromGitHub(cfg);
-    if (db) {
-      cachedDb = db;
-      cachedSha = sha;
-      await writeLocalDb(db).catch(() => {});
-    } else {
-      const source = cachedDb || (await readLocalDb());
-      const nextSha = await commitToGitHub(
-        cfg,
-        source,
-        sha,
-        'Sync Mostafa Magic store database to GitHub'
-      );
-      cachedDb = source;
-      cachedSha = nextSha;
-    }
-    lastSyncedAt = new Date().toISOString();
-    lastError = null;
-  } catch (err) {
-    lastError = err instanceof Error ? err.message : 'GitHub sync failed';
-    throw err;
-  }
+  await readDatabase(true);
   return getPublicSyncStatus();
 }
 
-export function clearCachedSha(): void {
-  cachedSha = null;
+// =========================================================================
+// Short-URL Compressed Image Storage (stored separately from store-db.json)
+// =========================================================================
+
+export async function saveMediaImage(
+  buffer: Buffer,
+  ext: 'webp' | 'jpg' | 'png'
+): Promise<{ filename: string; url: string; bytes: number }> {
+  const shortId = crypto.randomBytes(4).toString('hex');
+  const filename = `m-${shortId}.${ext}`;
+  const mime = MIME_BY_EXT[ext] || 'image/webp';
+  const cfg = getGitHubConfig();
+
+  // Always cache locally/in-memory for instant response
+  const { uploadsDir } = getLocalDirs();
+  await fs.mkdir(uploadsDir, { recursive: true }).catch(() => {});
+  const localPath = path.resolve(uploadsDir, filename);
+  if (localPath.startsWith(uploadsDir + path.sep)) {
+    await fs.writeFile(localPath, buffer).catch(() => {});
+  }
+  mediaCache.set(filename, { buffer, mime });
+
+  if (cfg) {
+    const repoPath = `${cfg.uploadsDir}/${filename}`.split('/').map(encodeURIComponent).join('/');
+    const url = `https://api.github.com/repos/${cfg.repo}/contents/${repoPath}`;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${cfg.token}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        'User-Agent': 'mustafa-story-store',
+      },
+      body: JSON.stringify({
+        message: `Upload image ${filename}`,
+        content: buffer.toString('base64'),
+        branch: cfg.branch,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`فشل رفع الصورة على GitHub (${res.status}): ${errText.slice(0, 140)}`);
+    }
+  }
+
+  return {
+    filename,
+    url: `/api/media/${filename}`,
+    bytes: buffer.length,
+  };
+}
+
+export async function readMediaImage(
+  filename: string
+): Promise<{ buffer: Buffer; mime: string } | null> {
+  if (!MEDIA_FILENAME_PATTERN.test(filename)) {
+    return null;
+  }
+
+  const cached = mediaCache.get(filename);
+  if (cached) return cached;
+
+  const ext = path.extname(filename).slice(1).toLowerCase();
+  const mime = MIME_BY_EXT[ext] || 'application/octet-stream';
+
+  // Try local file first
+  const { uploadsDir } = getLocalDirs();
+  const localPath = path.resolve(uploadsDir, filename);
+  if (localPath.startsWith(uploadsDir + path.sep)) {
+    try {
+      const buf = await fs.readFile(localPath);
+      mediaCache.set(filename, { buffer: buf, mime });
+      return { buffer: buf, mime };
+    } catch {
+      // fall through to GitHub
+    }
+  }
+
+  const cfg = getGitHubConfig();
+  if (!cfg) return null;
+
+  const repoPath = `${cfg.uploadsDir}/${filename}`.split('/').map(encodeURIComponent).join('/');
+  const url = `https://api.github.com/repos/${cfg.repo}/contents/${repoPath}?ref=${encodeURIComponent(
+    cfg.branch
+  )}`;
+  const res = await fetch(url, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${cfg.token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'mustafa-story-store',
+    },
+  });
+
+  if (!res.ok) return null;
+  const payload = (await res.json()) as { content?: string; download_url?: string };
+  if (payload.content) {
+    const buffer = Buffer.from(payload.content, 'base64');
+    mediaCache.set(filename, { buffer, mime });
+    return { buffer, mime };
+  }
+  if (payload.download_url) {
+    const dl = await fetch(payload.download_url);
+    if (dl.ok) {
+      const buffer = Buffer.from(await dl.arrayBuffer());
+      mediaCache.set(filename, { buffer, mime });
+      return { buffer, mime };
+    }
+  }
+  return null;
 }

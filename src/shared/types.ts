@@ -1,11 +1,4 @@
-export type CategoryId =
-  | 'pranks'
-  | 'magic-pranks'
-  | 'squishy-slime'
-  | 'cars-boxed'
-  | 'dolls-kitchens'
-  | 'cards'
-  | 'accessories';
+export type CategoryId = string;
 
 export type OrderStage =
   | 'pending'
@@ -23,6 +16,7 @@ export interface Category {
   image?: string;
   visualType: 'photo' | 'cards-svg' | 'accessories-svg';
   accentTag: string;
+  order?: number;
 }
 
 export interface Product {
@@ -63,10 +57,52 @@ export interface Order {
   total: number;
   stage: OrderStage;
   estimatedPrepMinutes: number;
+  estimatedDays?: number;
+  estimatedDeliveryDate?: string;
+  shippingCompany?: string;
+  shippingCompanyNotes?: string;
   prepMessage: string;
   walletConfirmed: boolean;
+  source?: 'website' | 'manual';
   createdAt: string;
   updatedAt: string;
+}
+
+export interface SiteContent {
+  brandFirst: string;
+  brandSecond: string;
+  locationBar: string;
+  heroKicker: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroPrimaryBtn: string;
+  heroSecondaryBtn: string;
+  heroBannerSub: string;
+  heroBannerTitle: string;
+  heroBannerBtn: string;
+  categoriesKicker: string;
+  categoriesTitle: string;
+  categoriesSubtitle: string;
+  productsKicker: string;
+  productsTitle: string;
+  searchPlaceholder: string;
+  trackKicker: string;
+  trackTitle: string;
+  trackSubtitle: string;
+  contactKicker: string;
+  contactTitle: string;
+  address: string;
+  mapsUrl: string;
+  whatsappCatalog: string;
+  instagramUrl: string;
+  tiktokUrl: string;
+  facebookUrl: string;
+  walletKicker: string;
+  walletTitle: string;
+  walletDescription: string;
+  orderMsgHeader: string;
+  orderMsgFooter: string;
+  footerCopyright: string;
 }
 
 export interface StoreSettings {
@@ -77,6 +113,7 @@ export interface StoreSettings {
   whatsappNumber: string;
   shippingFees: Record<ShippingZoneId, number>;
   defaultPrepMinutes: number;
+  content: SiteContent;
 }
 
 export interface AdminAuthRecord {
@@ -87,8 +124,10 @@ export interface AdminAuthRecord {
 
 export interface StoreDatabase {
   version: number;
+  cacheVersion: string;
   updatedAt: string;
   settings: StoreSettings;
+  categories: Category[];
   products: Product[];
   orders: Order[];
   adminAuth?: AdminAuthRecord | null;
@@ -102,4 +141,5 @@ export interface PublicSyncStatus {
   dbPath: string;
   lastSyncedAt: string | null;
   lastError: string | null;
+  cacheVersion?: string;
 }

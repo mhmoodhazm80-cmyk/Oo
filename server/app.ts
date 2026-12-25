@@ -1,27 +1,29 @@
 import crypto from 'node:crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import {
-  CATEGORIES,
+  DEFAULT_SITE_CONTENT,
   SHIPPING_ZONES,
   formatOrderWhatsAppMessage,
   normalizeEgyptianPhone,
 } from '../src/shared/constants.ts';
 import type {
-  CategoryId,
+  Category,
   Order,
   OrderStage,
   Product,
   ShippingZoneId,
+  SiteContent,
 } from '../src/shared/types.ts';
 import {
   forceSyncWithGitHub,
   getPublicSyncStatus,
   mutateDatabase,
   readDatabase,
+  readMediaImage,
+  saveMediaImage,
 } from './store.ts';
 
-// Stateless HMAC-signed admin session token so Vercel serverless invocations
-// verify sessions reliably without shared in-memory state.
+// Stateless HMAC-signed admin session token for Vercel serverless reliability
 const EPHEMERAL_FALLBACK_KEY = crypto.randomBytes(32);
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const revokedTokens = new Set<string>();
@@ -33,7 +35,7 @@ function getSessionSecret(): Buffer {
   }
   const derivedSeed = (process.env.ADMIN_PASSWORD || '').trim();
   if (derivedSeed) {
-    return crypto.createHash('sha256').update(`mostafa-magic:${derivedSeed}`).digest();
+    return crypto.createHash('sha256').update(`mustafa-story:${derivedSeed}`).digest();
   }
   return EPHEMERAL_FALLBACK_KEY;
 }
@@ -105,9 +107,15 @@ function safeEqualString(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function isSafeImageUrl(url: string | undefined): boolean {
+function isSafeUrl(url: string | undefined): boolean {
   if (!url) return true;
-  if (url.startsWith('/src/assets/') || url.startsWith('/assets/')) return true;
+  if (
+    url.startsWith('/src/assets/') ||
+    url.startsWith('/assets/') ||
+    url.startsWith('/api/media/')
+  ) {
+    return true;
+  }
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -116,7 +124,38 @@ function isSafeImageUrl(url: string | undefined): boolean {
   }
 }
 
-const VALID_CATEGORY_IDS = new Set<CategoryId>(CATEGORIES.map((c) => c.id));
+function detectImageExt(buf: Buffer): 'webp' | 'jpg' | 'png' | null {
+  if (buf.length < 12) return null;
+  // WEBP: RIFF....WEBP
+  if (
+    buf[0] === 0x52 &&
+    buf[1] === 0x49 &&
+    buf[2] === 0x46 &&
+    buf[3] === 0x46 &&
+    buf[8] === 0x57 &&
+    buf[9] === 0x45 &&
+    buf[10] === 0x42 &&
+    buf[11] === 0x50
+  ) {
+    return 'webp';
+  }
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return 'jpg';
+  }
+  // PNG: 89 50 4E 47
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return 'png';
+  }
+  return null;
+}
+
+function noCache(res: Response): void {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+}
+
 const VALID_ZONES = new Set<ShippingZoneId>(['faisal_giza', 'cairo', 'governorates']);
 const VALID_STAGES = new Set<OrderStage>(['pending', 'preparing', 'with_courier', 'delivered']);
 
@@ -129,10 +168,28 @@ function generateOrderCode(existingCodes: Set<string>): string {
   return `MS-${Date.now().toString().slice(-6)}`;
 }
 
+function slugifyCategoryId(name: string): string {
+  const ascii = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 24);
+  const rand = crypto.randomBytes(3).toString('hex');
+  return ascii ? `cat-${ascii}-${rand}` : `cat-${rand}`;
+}
+
 export function createApiApp(): express.Express {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '2mb' }));
+
+  // Force no-store caching on all JSON API endpoints except immutable uploaded media
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    if (!req.path.startsWith('/media/')) {
+      noCache(res);
+    }
+    next();
+  });
 
   // Health Check
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -143,14 +200,33 @@ export function createApiApp(): express.Express {
     });
   });
 
-  // Public Storefront Endpoints
+  // Serve Short-URL Compressed Uploaded Images
+  app.get('/api/media/:filename', async (req: Request, res: Response) => {
+    try {
+      const filename = String(req.params.filename || '').trim();
+      const media = await readMediaImage(filename);
+      if (!media) {
+        res.status(404).send('Image not found');
+        return;
+      }
+      res.setHeader('Content-Type', media.mime);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.send(media.buffer);
+    } catch {
+      res.status(500).send('Media read error');
+    }
+  });
+
+  // Public Storefront Endpoint (ALWAYS reads live database so deletes/edits reflect immediately)
   app.get('/api/storefront', async (_req: Request, res: Response) => {
     try {
-      const db = await readDatabase();
+      const db = await readDatabase(true);
       res.json({
-        categories: CATEGORIES,
+        categories: db.categories,
         products: db.products,
         settings: db.settings,
+        cacheVersion: db.cacheVersion,
+        updatedAt: db.updatedAt,
         sync: getPublicSyncStatus(),
       });
     } catch {
@@ -162,6 +238,7 @@ export function createApiApp(): express.Express {
     res.json(getPublicSyncStatus());
   });
 
+  // Public Customer Order Creation
   app.post('/api/orders', async (req: Request, res: Response) => {
     try {
       const customerName = String(req.body?.customerName || '').trim();
@@ -237,8 +314,13 @@ export function createApiApp(): express.Express {
           total,
           stage: 'pending',
           estimatedPrepMinutes: db.settings.defaultPrepMinutes || 30,
+          estimatedDays: zoneId === 'faisal_giza' ? 1 : zoneId === 'cairo' ? 2 : 3,
+          estimatedDeliveryDate: SHIPPING_ZONES[zoneId].eta,
+          shippingCompany: '',
+          shippingCompanyNotes: '',
           prepMessage: 'في انتظار تأكيد تحويل المحفظة لبدء تحضير الأوردر فوراً.',
           walletConfirmed: false,
+          source: 'website',
           createdAt: now,
           updatedAt: now,
         };
@@ -248,12 +330,16 @@ export function createApiApp(): express.Express {
           order: newOrder,
           walletNumber: db.settings.walletNumber,
           whatsappNumber: db.settings.whatsappNumber,
+          header: db.settings.content?.orderMsgHeader,
+          footer: db.settings.content?.orderMsgFooter,
         };
       }, 'New customer order');
 
       const confirmationMessage = formatOrderWhatsAppMessage({
         ...result.order,
         walletNumber: result.walletNumber,
+        header: result.header,
+        footer: result.footer,
       });
 
       res.status(201).json({
@@ -273,6 +359,7 @@ export function createApiApp(): express.Express {
     }
   });
 
+  // Public Order Tracker
   app.post('/api/orders/track', async (req: Request, res: Response) => {
     try {
       const code = String(req.body?.code || '').trim().toUpperCase();
@@ -308,7 +395,7 @@ export function createApiApp(): express.Express {
   // Admin Auth Endpoints
   app.get('/api/admin/auth-state', async (_req: Request, res: Response) => {
     try {
-      const db = await readDatabase();
+      const db = await readDatabase(true);
       const envConfigured = Boolean((process.env.ADMIN_PASSWORD || '').trim());
       const hasSetupPassword = Boolean(db.adminAuth?.hash && db.adminAuth?.salt);
       res.json({
@@ -378,7 +465,7 @@ export function createApiApp(): express.Express {
         return;
       }
 
-      const db = await readDatabase();
+      const db = await readDatabase(true);
       if (!db.adminAuth?.hash || !db.adminAuth?.salt) {
         res.status(409).json({
           error: 'لم يتم تعيين كلمة مرور الأدمن بعد. قم بإعدادها أولاً.',
@@ -410,9 +497,11 @@ export function createApiApp(): express.Express {
     try {
       const db = await readDatabase(true);
       res.json({
+        categories: db.categories,
         products: db.products,
         orders: db.orders,
         settings: db.settings,
+        cacheVersion: db.cacheVersion,
         sync: getPublicSyncStatus(),
       });
     } catch {
@@ -420,10 +509,167 @@ export function createApiApp(): express.Express {
     }
   });
 
+  // Upload Compressed Image -> Short URL /api/media/m-xxxx.webp
+  app.post('/api/admin/upload-image', requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const dataUrl = String(req.body?.dataUrl || '');
+      if (!dataUrl.startsWith('data:image/')) {
+        res.status(400).json({ error: 'صيغة الصورة غير صالحة.' });
+        return;
+      }
+
+      const commaIdx = dataUrl.indexOf(',');
+      if (commaIdx === -1) {
+        res.status(400).json({ error: 'بيانات الصورة غير مكتملة.' });
+        return;
+      }
+
+      const base64 = dataUrl.slice(commaIdx + 1);
+      const buffer = Buffer.from(base64, 'base64');
+
+      // Hard limit 450KB after client compression
+      if (buffer.length === 0 || buffer.length > 450 * 1024) {
+        res.status(400).json({
+          error: 'حجم الصورة بعد الضغط كبير جداً (الحد الأقصى 450KB). اختر صورة أصغر.',
+        });
+        return;
+      }
+
+      const ext = detectImageExt(buffer);
+      if (!ext) {
+        res.status(400).json({ error: 'نوع ملف الصورة غير مدعوم. استخدم WebP أو JPG أو PNG.' });
+        return;
+      }
+
+      const saved = await saveMediaImage(buffer, ext);
+      res.status(201).json(saved);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'تعذر رفع الصورة.',
+      });
+    }
+  });
+
+  // Categories CRUD
+  app.post('/api/admin/categories', requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const name = String(req.body?.name || '').trim();
+      const shortName = String(req.body?.shortName || name).trim();
+      const description = String(req.body?.description || '').trim();
+      const accentTag = String(req.body?.accentTag || 'جديد').trim().slice(0, 30);
+      const image = String(req.body?.image || '').trim() || undefined;
+
+      if (name.length < 2 || name.length > 90) {
+        res.status(400).json({ error: 'اسم القسم غير صالح.' });
+        return;
+      }
+      if (!isSafeUrl(image)) {
+        res.status(400).json({ error: 'رابط صورة القسم غير صالح.' });
+        return;
+      }
+
+      const category: Category = {
+        id: slugifyCategoryId(name),
+        name,
+        shortName: shortName || name,
+        description: description || `تشكيلة مميزة من ${name}.`,
+        accentTag,
+        image,
+        visualType: image ? 'photo' : 'accessories-svg',
+        order: Date.now(),
+      };
+
+      await mutateDatabase((db) => {
+        category.order = db.categories.length + 1;
+        db.categories.push(category);
+      }, `Add category: ${category.name}`);
+
+      res.status(201).json({ category, sync: getPublicSyncStatus() });
+    } catch {
+      res.status(500).json({ error: 'تعذر إضافة القسم.' });
+    }
+  });
+
+  app.put('/api/admin/categories/:id', requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = String(req.params.id || '');
+      const updated = await mutateDatabase((db) => {
+        const idx = db.categories.findIndex((c) => c.id === id);
+        if (idx === -1) return null;
+        const existing = db.categories[idx];
+
+        const name = req.body?.name !== undefined ? String(req.body.name).trim() : existing.name;
+        const shortName =
+          req.body?.shortName !== undefined
+            ? String(req.body.shortName).trim() || name
+            : existing.shortName;
+        const description =
+          req.body?.description !== undefined
+            ? String(req.body.description).trim()
+            : existing.description;
+        const accentTag =
+          req.body?.accentTag !== undefined
+            ? String(req.body.accentTag).trim().slice(0, 30)
+            : existing.accentTag;
+        const image =
+          req.body?.image !== undefined
+            ? String(req.body.image).trim() || undefined
+            : existing.image;
+
+        if (!name || !isSafeUrl(image)) {
+          throw Object.assign(new Error('بيانات القسم أو رابط الصورة غير صالح.'), { status: 400 });
+        }
+
+        const next: Category = {
+          ...existing,
+          name,
+          shortName,
+          description,
+          accentTag,
+          image,
+          visualType: image ? 'photo' : existing.visualType === 'photo' ? 'accessories-svg' : existing.visualType,
+        };
+        db.categories[idx] = next;
+        return next;
+      }, `Update category ${id}`);
+
+      if (!updated) {
+        res.status(404).json({ error: 'القسم غير موجود.' });
+        return;
+      }
+
+      res.json({ category: updated, sync: getPublicSyncStatus() });
+    } catch (err) {
+      const status = (err as { status?: number })?.status || 500;
+      res.status(status).json({ error: err instanceof Error ? err.message : 'تعذر تعديل القسم.' });
+    }
+  });
+
+  app.delete('/api/admin/categories/:id', requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const id = String(req.params.id || '');
+      const removed = await mutateDatabase((db) => {
+        const before = db.categories.length;
+        db.categories = db.categories.filter((c) => c.id !== id);
+        return db.categories.length < before;
+      }, `Delete category ${id}`);
+
+      if (!removed) {
+        res.status(404).json({ error: 'القسم غير موجود.' });
+        return;
+      }
+
+      res.json({ ok: true, sync: getPublicSyncStatus() });
+    } catch {
+      res.status(500).json({ error: 'تعذر حذف القسم.' });
+    }
+  });
+
+  // Products CRUD
   app.post('/api/admin/products', requireAdmin, async (req: Request, res: Response) => {
     try {
       const name = String(req.body?.name || '').trim();
-      const categoryId = String(req.body?.categoryId || '') as CategoryId;
+      const categoryId = String(req.body?.categoryId || '').trim();
       const price = Number(req.body?.price);
       const oldPrice = req.body?.oldPrice ? Number(req.body.oldPrice) : undefined;
       const stock = Number(req.body?.stock ?? 0);
@@ -437,39 +683,38 @@ export function createApiApp(): express.Express {
         res.status(400).json({ error: 'اسم المنتج غير صالح.' });
         return;
       }
-      if (!VALID_CATEGORY_IDS.has(categoryId)) {
-        res.status(400).json({ error: 'القسم غير صالح.' });
-        return;
-      }
       if (!Number.isFinite(price) || price <= 0) {
         res.status(400).json({ error: 'السعر يجب أن يكون رقماً أكبر من صفر.' });
         return;
       }
-      if (!isSafeImageUrl(image)) {
+      if (!isSafeUrl(image)) {
         res.status(400).json({ error: 'رابط الصورة غير صالح.' });
         return;
       }
 
-      const cat = CATEGORIES.find((c) => c.id === categoryId)!;
-      const product: Product = {
-        id: `prod-${crypto.randomBytes(4).toString('hex')}`,
-        name,
-        categoryId,
-        price: Math.round(price),
-        oldPrice: oldPrice && Number.isFinite(oldPrice) && oldPrice > price ? Math.round(oldPrice) : undefined,
-        stock: Number.isFinite(stock) && stock >= 0 ? Math.round(stock) : 0,
-        featured,
-        isNew,
-        description: description || cat.description,
-        image: image || cat.image,
-        visualType: image ? 'photo' : cat.visualType,
-        badge,
-        createdAt: new Date().toISOString(),
-      };
-
-      await mutateDatabase((db) => {
-        db.products.unshift(product);
-      }, `Add product: ${product.name}`);
+      const product = await mutateDatabase((db) => {
+        const cat = db.categories.find((c) => c.id === categoryId) || db.categories[0];
+        const next: Product = {
+          id: `prod-${crypto.randomBytes(4).toString('hex')}`,
+          name,
+          categoryId: cat ? cat.id : categoryId || 'general',
+          price: Math.round(price),
+          oldPrice:
+            oldPrice && Number.isFinite(oldPrice) && oldPrice > price
+              ? Math.round(oldPrice)
+              : undefined,
+          stock: Number.isFinite(stock) && stock >= 0 ? Math.round(stock) : 0,
+          featured,
+          isNew,
+          description: description || cat?.description || name,
+          image: image || cat?.image,
+          visualType: image ? 'photo' : cat?.visualType || 'accessories-svg',
+          badge,
+          createdAt: new Date().toISOString(),
+        };
+        db.products.unshift(next);
+        return next;
+      }, `Add product: ${name}`);
 
       res.status(201).json({ product, sync: getPublicSyncStatus() });
     } catch {
@@ -486,9 +731,10 @@ export function createApiApp(): express.Express {
         const existing = db.products[idx];
 
         const name = req.body?.name !== undefined ? String(req.body.name).trim() : existing.name;
-        const categoryId = (req.body?.categoryId !== undefined
-          ? String(req.body.categoryId)
-          : existing.categoryId) as CategoryId;
+        const categoryId =
+          req.body?.categoryId !== undefined
+            ? String(req.body.categoryId).trim()
+            : existing.categoryId;
         const price = req.body?.price !== undefined ? Number(req.body.price) : existing.price;
         const oldPriceRaw = req.body?.oldPrice;
         const stock = req.body?.stock !== undefined ? Number(req.body.stock) : existing.stock;
@@ -505,14 +751,14 @@ export function createApiApp(): express.Express {
             ? String(req.body.image).trim() || undefined
             : existing.image;
 
-        if (!name || !VALID_CATEGORY_IDS.has(categoryId) || !Number.isFinite(price) || price <= 0) {
+        if (!name || !Number.isFinite(price) || price <= 0) {
           throw Object.assign(new Error('بيانات المنتج غير مكتملة.'), { status: 400 });
         }
-        if (!isSafeImageUrl(image)) {
+        if (!isSafeUrl(image)) {
           throw Object.assign(new Error('رابط الصورة غير صالح.'), { status: 400 });
         }
 
-        const cat = CATEGORIES.find((c) => c.id === categoryId)!;
+        const cat = db.categories.find((c) => c.id === categoryId);
         const next: Product = {
           ...existing,
           name,
@@ -525,12 +771,13 @@ export function createApiApp(): express.Express {
               ? Math.round(Number(oldPriceRaw))
               : undefined,
           stock: Number.isFinite(stock) && stock >= 0 ? Math.round(stock) : existing.stock,
-          featured: req.body?.featured !== undefined ? Boolean(req.body.featured) : existing.featured,
+          featured:
+            req.body?.featured !== undefined ? Boolean(req.body.featured) : existing.featured,
           isNew: req.body?.isNew !== undefined ? Boolean(req.body.isNew) : existing.isNew,
           description,
           badge,
-          image: image || cat.image,
-          visualType: image ? 'photo' : cat.visualType,
+          image: image || cat?.image,
+          visualType: image ? 'photo' : cat?.visualType || existing.visualType,
         };
 
         db.products[idx] = next;
@@ -569,6 +816,81 @@ export function createApiApp(): express.Express {
     }
   });
 
+  // Manual Order Creation (for customers who contacted via WhatsApp / phone)
+  app.post('/api/admin/orders', requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const customerName = String(req.body?.customerName || '').trim();
+      const phone = normalizeEgyptianPhone(String(req.body?.phone || '').trim());
+      const address = String(req.body?.address || '').trim();
+      const zoneId = (VALID_ZONES.has(req.body?.zoneId)
+        ? req.body.zoneId
+        : 'faisal_giza') as ShippingZoneId;
+      const itemsText = String(req.body?.itemsText || '').trim();
+      const subtotal = Math.max(0, Math.round(Number(req.body?.subtotal) || 0));
+      const shippingFee = Math.max(0, Math.round(Number(req.body?.shippingFee) || 0));
+      const stage = (VALID_STAGES.has(req.body?.stage) ? req.body.stage : 'preparing') as OrderStage;
+      const estimatedPrepMinutes = Math.max(0, Math.round(Number(req.body?.estimatedPrepMinutes) || 30));
+      const estimatedDays = Math.max(0, Math.round(Number(req.body?.estimatedDays) || 1));
+      const estimatedDeliveryDate = String(req.body?.estimatedDeliveryDate || '').trim().slice(0, 80);
+      const shippingCompany = String(req.body?.shippingCompany || '').trim().slice(0, 100);
+      const shippingCompanyNotes = String(req.body?.shippingCompanyNotes || '').trim().slice(0, 250);
+      const prepMessage = String(req.body?.prepMessage || '').trim().slice(0, 300);
+      const walletConfirmed = Boolean(req.body?.walletConfirmed);
+
+      if (!customerName || !phone || !address) {
+        res.status(400).json({ error: 'يرجى إدخال اسم العميل ورقم الموبايل والعنوان.' });
+        return;
+      }
+
+      const order = await mutateDatabase((db) => {
+        const existingCodes = new Set(db.orders.map((o) => o.code.toUpperCase()));
+        const code = generateOrderCode(existingCodes);
+        const now = new Date().toISOString();
+        const items: Order['items'] = [
+          {
+            productId: 'manual-item',
+            name: itemsText || 'طلب مخصص من التواصل المباشر',
+            price: subtotal,
+            quantity: 1,
+            categoryId: 'manual',
+          },
+        ];
+
+        const next: Order = {
+          code,
+          customerName,
+          phone,
+          address,
+          zoneId,
+          zoneLabel: SHIPPING_ZONES[zoneId].label,
+          items,
+          subtotal,
+          shippingFee,
+          total: subtotal + shippingFee,
+          stage,
+          estimatedPrepMinutes,
+          estimatedDays,
+          estimatedDeliveryDate: estimatedDeliveryDate || undefined,
+          shippingCompany: shippingCompany || undefined,
+          shippingCompanyNotes: shippingCompanyNotes || undefined,
+          prepMessage,
+          walletConfirmed,
+          source: 'manual',
+          createdAt: now,
+          updatedAt: now,
+        };
+
+        db.orders.unshift(next);
+        return next;
+      }, `Create manual order for ${customerName}`);
+
+      res.status(201).json({ order, sync: getPublicSyncStatus() });
+    } catch {
+      res.status(500).json({ error: 'تعذر إنشاء الطلب اليدوي.' });
+    }
+  });
+
+  // Update Order (stage, ETA days/date, shipping company, customer note, wallet)
   app.put('/api/admin/orders/:code', requireAdmin, async (req: Request, res: Response) => {
     try {
       const code = String(req.params.code || '').toUpperCase();
@@ -586,8 +908,28 @@ export function createApiApp(): express.Express {
 
         const estimatedPrepMinutes =
           req.body?.estimatedPrepMinutes !== undefined
-            ? Math.max(0, Math.min(7200, Math.round(Number(req.body.estimatedPrepMinutes) || 0)))
+            ? Math.max(0, Math.min(10080, Math.round(Number(req.body.estimatedPrepMinutes) || 0)))
             : existing.estimatedPrepMinutes;
+
+        const estimatedDays =
+          req.body?.estimatedDays !== undefined
+            ? Math.max(0, Math.min(90, Math.round(Number(req.body.estimatedDays) || 0)))
+            : existing.estimatedDays;
+
+        const estimatedDeliveryDate =
+          req.body?.estimatedDeliveryDate !== undefined
+            ? String(req.body.estimatedDeliveryDate).trim().slice(0, 80)
+            : existing.estimatedDeliveryDate;
+
+        const shippingCompany =
+          req.body?.shippingCompany !== undefined
+            ? String(req.body.shippingCompany).trim().slice(0, 100)
+            : existing.shippingCompany;
+
+        const shippingCompanyNotes =
+          req.body?.shippingCompanyNotes !== undefined
+            ? String(req.body.shippingCompanyNotes).trim().slice(0, 250)
+            : existing.shippingCompanyNotes;
 
         const shippingFee =
           req.body?.shippingFee !== undefined
@@ -596,7 +938,7 @@ export function createApiApp(): express.Express {
 
         const prepMessage =
           req.body?.prepMessage !== undefined
-            ? String(req.body.prepMessage).trim().slice(0, 300)
+            ? String(req.body.prepMessage).trim().slice(0, 350)
             : existing.prepMessage;
 
         const walletConfirmed =
@@ -608,6 +950,10 @@ export function createApiApp(): express.Express {
           ...existing,
           stage,
           estimatedPrepMinutes,
+          estimatedDays,
+          estimatedDeliveryDate,
+          shippingCompany,
+          shippingCompanyNotes,
           shippingFee,
           total: existing.subtotal + shippingFee,
           prepMessage,
@@ -651,20 +997,55 @@ export function createApiApp(): express.Express {
     }
   });
 
+  // Store Settings & Full Site Content Texts
   app.put('/api/admin/settings', requireAdmin, async (req: Request, res: Response) => {
     try {
       const updated = await mutateDatabase((db) => {
         const fees = req.body?.shippingFees || {};
+        const incomingContent = (req.body?.content || {}) as Partial<SiteContent>;
+        const mergedContent: SiteContent = {
+          ...DEFAULT_SITE_CONTENT,
+          ...(db.settings.content || {}),
+        };
+
+        for (const key of Object.keys(DEFAULT_SITE_CONTENT) as (keyof SiteContent)[]) {
+          if (incomingContent[key] !== undefined) {
+            const val = String(incomingContent[key]).trim().slice(0, 500);
+            if (
+              key === 'mapsUrl' ||
+              key === 'whatsappCatalog' ||
+              key === 'instagramUrl' ||
+              key === 'tiktokUrl' ||
+              key === 'facebookUrl'
+            ) {
+              if (!val || isSafeUrl(val)) {
+                mergedContent[key] = val;
+              }
+            } else {
+              mergedContent[key] = val;
+            }
+          }
+        }
+
         db.settings = {
           ...db.settings,
+          storeName:
+            req.body?.storeName !== undefined
+              ? String(req.body.storeName).trim().slice(0, 80) || db.settings.storeName
+              : db.settings.storeName,
           announcement:
             req.body?.announcement !== undefined
-              ? String(req.body.announcement).trim().slice(0, 220)
+              ? String(req.body.announcement).trim().slice(0, 260)
               : db.settings.announcement,
           walletNumber:
             req.body?.walletNumber !== undefined
               ? String(req.body.walletNumber).trim().slice(0, 25) || db.settings.walletNumber
               : db.settings.walletNumber,
+          whatsappNumber:
+            req.body?.whatsappNumber !== undefined
+              ? String(req.body.whatsappNumber).replace(/[^\d]/g, '').slice(0, 20) ||
+                db.settings.whatsappNumber
+              : db.settings.whatsappNumber,
           defaultPrepMinutes:
             req.body?.defaultPrepMinutes !== undefined
               ? Math.max(5, Math.min(1440, Math.round(Number(req.body.defaultPrepMinutes) || 30)))
@@ -683,9 +1064,10 @@ export function createApiApp(): express.Express {
                 ? Math.max(0, Math.round(Number(fees.governorates) || 0))
                 : db.settings.shippingFees.governorates,
           },
+          content: mergedContent,
         };
         return db.settings;
-      }, 'Update store settings');
+      }, 'Update store settings and site texts');
 
       res.json({ settings: updated, sync: getPublicSyncStatus() });
     } catch {
@@ -693,14 +1075,32 @@ export function createApiApp(): express.Express {
     }
   });
 
+  // Force Sync & Clear Cache
   app.post('/api/admin/sync', requireAdmin, async (_req: Request, res: Response) => {
     try {
-      const sync = await forceSyncWithGitHub();
-      const db = await readDatabase();
-      res.json({ sync, productsCount: db.products.length, ordersCount: db.orders.length });
+      const sync = await forceSyncWithGitHub(false);
+      const db = await readDatabase(true);
+      res.json({
+        sync,
+        categoriesCount: db.categories.length,
+        productsCount: db.products.length,
+        ordersCount: db.orders.length,
+      });
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'تعذرت المزامنة مع GitHub.',
+        sync: getPublicSyncStatus(),
+      });
+    }
+  });
+
+  app.post('/api/admin/clear-cache', requireAdmin, async (_req: Request, res: Response) => {
+    try {
+      const sync = await forceSyncWithGitHub(true);
+      res.json({ ok: true, sync });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'تعذر مسح الكاش.',
         sync: getPublicSyncStatus(),
       });
     }

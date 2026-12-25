@@ -4,6 +4,7 @@ import type {
   OrderStage,
   Product,
   ShippingZoneId,
+  SiteContent,
   StoreDatabase,
   StoreSettings,
 } from './types.ts';
@@ -29,6 +30,47 @@ export const CATEGORY_IMAGES = {
   'dolls-kitchens': '/src/assets/images/cat_dolls_kitchen_1798236706143.jpg',
 } as const;
 
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  brandFirst: 'mustafa',
+  brandSecond: 'story',
+  locationBar: 'فرست مول · محطة الطالبية · شارع فيصل',
+  heroKicker: 'mustafa story · فرست مول فيصل',
+  heroTitle: 'أقوى ألعاب السحر والمقالب والهدايا في مكان واحد',
+  heroDescription:
+    'اكتشف أقسامنا الكاملة من المقالب، الخدع السحرية، الاسكوشي والسلايم، العربيات والألعاب الكبيرة في علب، العرايس والمطابخ، الكروت، والرفايع مع شحن سريع لجميع المحافظات.',
+  heroPrimaryBtn: 'تصفح المنتجات الآن',
+  heroSecondaryBtn: 'مراجعة طلبك',
+  heroBannerSub: 'متاح الآن في فرست مول فيصل وأونلاين',
+  heroBannerTitle: 'ألعاب سحر · مقالب · هدايا كبيرة',
+  heroBannerBtn: 'قسم المقالب السحرية',
+  categoriesKicker: 'أقسام mustafa story',
+  categoriesTitle: 'تصفح الأقسام',
+  categoriesSubtitle:
+    'اختر القسم المناسب لك لمشاهدة جميع المنتجات المتاحة والأسعار وطلب الأوردر فوراً.',
+  productsKicker: 'المتجر الإلكتروني',
+  productsTitle: 'أحدث المنتجات والعروض',
+  searchPlaceholder: 'ابحث عن لعبة أو مقلب...',
+  trackKicker: 'متابعة فورية لطلبك',
+  trackTitle: 'مراجعة طلب الأوردر',
+  trackSubtitle:
+    'اكتب كود الطلب الذي ظهر لك بعد الشراء مع رقم موبايلك لتشاهد منتجاتك، التكلفة، شركة الشحن، الوصف، وموعد التجهيز والتسليم.',
+  contactKicker: 'تواصل معنا',
+  contactTitle: 'زورنا في فرست مول — الطالبية فيصل',
+  address: STORE_LINKS.address,
+  mapsUrl: STORE_LINKS.mapsUrl,
+  whatsappCatalog: STORE_LINKS.whatsappCatalog,
+  instagramUrl: STORE_LINKS.instagram,
+  tiktokUrl: STORE_LINKS.tiktok,
+  facebookUrl: STORE_LINKS.facebook,
+  walletKicker: 'تأكيد الأوردر وسرعة التحضير',
+  walletTitle: 'تحويل المحفظة الإلكترونية',
+  walletDescription:
+    'لتأكيد الأوردر برجاء إرسال اسم العميل ورقم الموبايل والعنوان والأوردر، وللسرعة في التحضير قم بالتحويل على رقم المحفظة:',
+  orderMsgHeader: 'لتأكيد الاوردر برجاء ارسال ⬇️',
+  orderMsgFooter: 'لتاكيد الاوردر وسرعة التحضير حول محفظه علي رقم ده',
+  footerCopyright: 'جميع الحقوق محفوظة لمتجر mustafa story',
+};
+
 export const CATEGORIES: Category[] = [
   {
     id: 'pranks',
@@ -38,6 +80,7 @@ export const CATEGORIES: Category[] = [
     image: CATEGORY_IMAGES.pranks,
     visualType: 'photo',
     accentTag: 'الأكثر طلباً',
+    order: 1,
   },
   {
     id: 'magic-pranks',
@@ -47,6 +90,7 @@ export const CATEGORIES: Category[] = [
     image: CATEGORY_IMAGES['magic-pranks'],
     visualType: 'photo',
     accentTag: 'حصري',
+    order: 2,
   },
   {
     id: 'squishy-slime',
@@ -56,6 +100,7 @@ export const CATEGORIES: Category[] = [
     image: CATEGORY_IMAGES['squishy-slime'],
     visualType: 'photo',
     accentTag: 'تريند',
+    order: 3,
   },
   {
     id: 'cars-boxed',
@@ -65,6 +110,7 @@ export const CATEGORIES: Category[] = [
     image: CATEGORY_IMAGES['cars-boxed'],
     visualType: 'photo',
     accentTag: 'بوكسات هدايا',
+    order: 4,
   },
   {
     id: 'dolls-kitchens',
@@ -74,6 +120,7 @@ export const CATEGORIES: Category[] = [
     image: CATEGORY_IMAGES['dolls-kitchens'],
     visualType: 'photo',
     accentTag: 'تشكيلة كبيرة',
+    order: 5,
   },
   {
     id: 'cards',
@@ -82,6 +129,7 @@ export const CATEGORIES: Category[] = [
     description: 'كروت تجميع وكوتشينة وألعاب جماعية للأولاد والبنات بجودة ممتازة.',
     visualType: 'cards-svg',
     accentTag: 'ولادي وبناتي',
+    order: 6,
   },
   {
     id: 'accessories',
@@ -90,6 +138,7 @@ export const CATEGORIES: Category[] = [
     description: 'ميداليات، ألعاب جيب، هدايا سريعة ورفايع متنوعة بأسعار مميزة.',
     visualType: 'accessories-svg',
     accentTag: 'أسعار مميزة',
+    order: 7,
   },
 ];
 
@@ -109,30 +158,30 @@ export const ORDER_STAGES: {
     id: 'pending',
     label: 'لسه مجهزش (تم استلام الطلب)',
     shortLabel: 'لسه مجهزش',
-    description: 'تم تسجيل الأوردر وبانتظار تأكيد التحويل على المحفظة لبدء التحضير.',
+    description: 'تم تسجيل الأوردر وبانتظار تأكيد التحويل لبدء التحضير.',
   },
   {
     id: 'preparing',
     label: 'بيجهز دلوقتي',
     shortLabel: 'بيجهز',
-    description: 'فريق مصطفى ساحر يجهز ويغلف منتجاتك داخل فرست مول.',
+    description: 'فريق mustafa story يجهز ويغلف منتجاتك داخل فرست مول.',
   },
   {
     id: 'with_courier',
     label: 'مع مندوب الشحن',
     shortLabel: 'مع المندوب',
-    description: 'الأوردر خرج بالفعل مع مندوب الشحن وفي طريقه لعنوانك.',
+    description: 'الأوردر خرج بالفعل مع شركة الشحن وفي طريقه لعنوانك.',
   },
   {
     id: 'delivered',
     label: 'تم التسليم',
     shortLabel: 'تم التسليم',
-    description: 'وصل طلبك بنجاح! شكراً لثقتك في متجر مصطفى ساحر.',
+    description: 'تم استلام طلبك بنجاح! شكراً لثقتك في متجر mustafa story.',
   },
 ];
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  storeName: 'مصطفى ساحر',
+  storeName: 'mustafa story',
   tagline: 'عالم الألعاب السحرية والمقالب — فرست مول فيصل',
   announcement:
     'لتأكيد الأوردر وسرعة التحضير حول محفظة على 01555503088 · توصيل سريع لجميع المحافظات',
@@ -144,6 +193,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     governorates: 75,
   },
   defaultPrepMinutes: 30,
+  content: { ...DEFAULT_SITE_CONTENT },
 };
 
 export const INITIAL_PRODUCTS: Product[] = [
@@ -358,9 +408,14 @@ export const INITIAL_ORDERS: Order[] = [
     shippingFee: 35,
     total: 510,
     stage: 'preparing',
-    estimatedPrepMinutes: 20,
+    estimatedPrepMinutes: 25,
+    estimatedDays: 1,
+    estimatedDeliveryDate: 'غداً إن شاء الله',
+    shippingCompany: 'مندوب mustafa story السريع',
+    shippingCompanyNotes: 'الدفع مؤكد، المندوب يتصل قبل الوصول بربع ساعة.',
     prepMessage: 'جاري تغليف حقيبة الساحر وفحص القطع قبل تسليمها للمندوب.',
     walletConfirmed: true,
+    source: 'website',
     createdAt: '2026-12-25T11:30:00.000Z',
     updatedAt: '2026-12-25T12:00:00.000Z',
   },
@@ -368,9 +423,15 @@ export const INITIAL_ORDERS: Order[] = [
 
 export function createInitialDatabase(): StoreDatabase {
   return {
-    version: 1,
+    version: 2,
+    cacheVersion: String(Date.now()),
     updatedAt: new Date().toISOString(),
-    settings: { ...DEFAULT_SETTINGS },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      shippingFees: { ...DEFAULT_SETTINGS.shippingFees },
+      content: { ...DEFAULT_SITE_CONTENT },
+    },
+    categories: CATEGORIES.map((c) => ({ ...c })),
     products: INITIAL_PRODUCTS.map((p) => ({ ...p })),
     orders: INITIAL_ORDERS.map((o) => ({ ...o, items: [...o.items] })),
     adminAuth: null,
@@ -395,13 +456,18 @@ export function formatOrderWhatsAppMessage(order: {
   shippingFee: number;
   total: number;
   walletNumber: string;
+  header?: string;
+  footer?: string;
 }): string {
   const orderLines = order.items
     .map((item) => `• ${item.name} × ${item.quantity} (${item.price * item.quantity} ج.م)`)
     .join('\n');
 
+  const header = order.header || DEFAULT_SITE_CONTENT.orderMsgHeader;
+  const footer = order.footer || DEFAULT_SITE_CONTENT.orderMsgFooter;
+
   return [
-    'لتأكيد الاوردر برجاء ارسال ⬇️',
+    header,
     `كود الطلب : ${order.code}`,
     `اسم العميل : ${order.customerName}`,
     `رقم الموبايل : ${order.phone}`,
@@ -411,6 +477,6 @@ export function formatOrderWhatsAppMessage(order: {
     `تكلفة المنتجات : ${order.subtotal} ج.م`,
     `تكلفة الشحن : ${order.shippingFee} ج.م`,
     `الإجمالي : ${order.total} ج.م`,
-    `لتاكيد الاوردر وسرعة التحضير حول محفظه علي رقم ده ${order.walletNumber}`,
+    `${footer} ${order.walletNumber}`,
   ].join('\n');
 }

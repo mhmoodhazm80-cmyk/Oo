@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import {
+  CalendarClock,
+  Check,
   CheckCircle2,
   Clock,
   Copy,
@@ -7,15 +9,15 @@ import {
   Search,
   Truck,
   Wallet,
-  Check,
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ORDER_STAGES } from '../shared/constants.ts';
-import type { Order, OrderStage } from '../shared/types.ts';
+import type { Order, OrderStage, SiteContent } from '../shared/types.ts';
 import { trackOrder } from '../lib/api.ts';
 
 interface OrderTrackerProps {
   prefill?: { code: string; phone: string } | null;
+  content: SiteContent;
 }
 
 const STAGE_ICONS: Record<OrderStage, typeof Clock> = {
@@ -25,19 +27,26 @@ const STAGE_ICONS: Record<OrderStage, typeof Clock> = {
   delivered: CheckCircle2,
 };
 
-function formatRemainingTime(minutes: number, stage: OrderStage): string {
-  if (stage === 'delivered') return 'تم التسليم بنجاح';
-  if (stage === 'with_courier') return 'خرج للتوصيل مع المندوب الآن';
-  if (minutes <= 0) return 'جاهز للتسليم للمندوب';
-  if (minutes < 60) return `فاضل حوالي ${minutes} دقيقة على ما يجهز`;
-  const hours = Math.floor(minutes / 60);
-  const rem = minutes % 60;
-  return rem > 0
-    ? `فاضل حوالي ${hours} ساعة و ${rem} دقيقة على ما يجهز`
-    : `فاضل حوالي ${hours} ساعة على ما يجهز`;
+function formatRemainingText(order: Order): string {
+  if (order.stage === 'delivered') return 'تم تسليم الطلب للعميل بنجاح';
+  if (order.stage === 'with_courier') {
+    return order.estimatedDeliveryDate
+      ? `مع المندوب — الموعد المتوقع: ${order.estimatedDeliveryDate}`
+      : 'خرج للتوصيل مع شركة الشحن الآن';
+  }
+  const parts: string[] = [];
+  if (order.estimatedDays && order.estimatedDays > 0) {
+    parts.push(`خلال ${order.estimatedDays} ${order.estimatedDays === 1 ? 'يوم' : 'أيام'}`);
+  } else if (order.estimatedPrepMinutes > 0) {
+    parts.push(`خلال حوالي ${order.estimatedPrepMinutes} دقيقة`);
+  }
+  if (order.estimatedDeliveryDate) {
+    parts.push(`(${order.estimatedDeliveryDate})`);
+  }
+  return parts.length > 0 ? `الموعد المتوقع: ${parts.join(' ')}` : 'جاري تحديد موعد التسليم';
 }
 
-export function OrderTracker({ prefill }: OrderTrackerProps) {
+export function OrderTracker({ prefill, content }: OrderTrackerProps) {
   const [code, setCode] = useState(prefill?.code || '');
   const [phone, setPhone] = useState(prefill?.phone || '');
   const [loading, setLoading] = useState(false);
@@ -95,13 +104,13 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
           className="text-center max-w-2xl mx-auto mb-10 space-y-3"
         >
           <p className="text-xs font-semibold text-red-600 dark:text-red-500">
-            متابعة فورية لطلبك
+            {content.trackKicker}
           </p>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-zinc-950 dark:text-white">
-            مراجعة طلب الأوردر
+            {content.trackTitle}
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-            اكتب كود الطلب الذي ظهر لك بعد الشراء مع رقم موبايلك لتشاهد منتجاتك، التكلفة، مصاريف الشحن، والوقت المتبقي على ما يجهز.
+            {content.trackSubtitle}
           </p>
         </motion.div>
 
@@ -165,7 +174,7 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
           </div>
 
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-3">
-            لتجربة القسم الآن يمكنك كتابة الكود التجريبي{' '}
+            مثال للتجربة:{' '}
             <button
               type="button"
               onClick={() => {
@@ -176,7 +185,7 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
             >
               MS-1042
             </button>{' '}
-            ورقم الموبايل <span className="font-mono-num">01000000000</span>.
+            — رقم <span className="font-mono-num">01000000000</span>
           </p>
 
           {error && (
@@ -192,11 +201,10 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-8"
+            className="mt-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 space-y-7"
           >
-            {/* Header Summary */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-zinc-800">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                   <span>طلب رقم</span>
                   <span className="font-mono-num font-bold text-zinc-950 dark:text-white">
@@ -208,8 +216,9 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
                 <h3 className="text-xl sm:text-2xl font-display font-extrabold text-zinc-950 dark:text-white">
                   {ORDER_STAGES[activeStageIndex]?.label || 'جاري المراجعة'}
                 </h3>
-                <p className="text-sm text-red-600 dark:text-red-400 font-semibold">
-                  {formatRemainingTime(result.order.estimatedPrepMinutes, result.order.stage)}
+                <p className="text-sm text-red-600 dark:text-red-400 font-semibold inline-flex items-center gap-1.5">
+                  <CalendarClock className="w-4 h-4 shrink-0" />
+                  <span>{formatRemainingText(result.order)}</span>
                 </p>
               </div>
 
@@ -226,7 +235,7 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
               </div>
             </div>
 
-            {/* Animated Stage Stepper */}
+            {/* Stage Stepper */}
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               {ORDER_STAGES.map((stage, idx) => {
                 const Icon = STAGE_ICONS[stage.id];
@@ -266,10 +275,35 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
               })}
             </div>
 
-            {result.order.prepMessage && (
-              <div className="rounded-xl bg-zinc-100 dark:bg-zinc-900 p-4 text-sm text-zinc-800 dark:text-zinc-200">
-                <span className="font-display font-bold ml-2">رسالة المتجر:</span>
-                {result.order.prepMessage}
+            {/* Shipping Company & Admin Description */}
+            {(result.order.shippingCompany ||
+              result.order.shippingCompanyNotes ||
+              result.order.prepMessage) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {(result.order.shippingCompany || result.order.shippingCompanyNotes) && (
+                  <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-display font-bold text-zinc-950 dark:text-white">
+                      <Truck className="w-4 h-4 text-red-600" />
+                      <span>شركة الشحن: {result.order.shippingCompany || 'قيد التحديد'}</span>
+                    </div>
+                    {result.order.shippingCompanyNotes && (
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        {result.order.shippingCompanyNotes}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {result.order.prepMessage && (
+                  <div className="rounded-xl bg-zinc-100 dark:bg-zinc-900 p-4 space-y-1">
+                    <p className="text-xs font-display font-bold text-zinc-950 dark:text-white">
+                      ملاحظة ووصف من المتجر:
+                    </p>
+                    <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      {result.order.prepMessage}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 
@@ -281,9 +315,13 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
                 </h4>
                 <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
                   {result.order.items.map((item, i) => (
-                    <div key={`${item.productId}-${i}`} className="py-3 flex items-center justify-between gap-4 text-sm">
+                    <div
+                      key={`${item.productId}-${i}`}
+                      className="py-3 flex items-center justify-between gap-4 text-sm"
+                    >
                       <span className="text-zinc-800 dark:text-zinc-200">
-                        {item.name} <span className="text-zinc-400 font-mono-num">× {item.quantity}</span>
+                        {item.name}{' '}
+                        <span className="text-zinc-400 font-mono-num">× {item.quantity}</span>
                       </span>
                       <span className="font-mono-num font-bold text-zinc-950 dark:text-white shrink-0">
                         {item.price * item.quantity} ج.م
@@ -330,7 +368,11 @@ export function OrderTracker({ prefill }: OrderTrackerProps) {
                       onClick={() => copyWallet(result.walletNumber)}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline shrink-0 cursor-pointer"
                     >
-                      {copiedWallet ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedWallet ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
                       <span>{copiedWallet ? 'تم' : 'نسخ'}</span>
                     </button>
                   </div>

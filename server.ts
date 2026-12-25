@@ -14,13 +14,21 @@ async function startServer(): Promise<void> {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'mpa',
+    });
+    // Serve /admin cleanly via admin.html in dev
+    app.get('/admin', (_req: Request, _res: Response, next) => {
+      _req.url = '/admin.html';
+      next();
     });
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath));
+      app.get(['/admin', '/admin.html'], (_req: Request, res: Response) => {
+        res.sendFile(path.join(distPath, 'admin.html'));
+      });
       app.get('*', (_req: Request, res: Response) => {
         res.sendFile(path.join(distPath, 'index.html'));
       });
@@ -28,7 +36,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Mostafa Magic server running on http://localhost:${PORT}`);
+    console.log(`mustafa story server running on http://localhost:${PORT}`);
   });
 }
 
