@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798242407672",
-  "updatedAt": "2026-12-25T23:46:47.672Z",
+  "cacheVersion": "1798242621724",
+  "updatedAt": "2026-12-25T23:50:21.724Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -157,19 +157,19 @@
         }
       ],
       "subtotal": 350,
-      "shippingFee": 35,
-      "total": 385,
+      "shippingFee": 85,
+      "total": 435,
       "stage": "pending",
       "estimatedPrepMinutes": 30,
-      "estimatedDays": 1,
-      "estimatedDeliveryDate": "خلال نفس اليوم",
-      "shippingCompany": "",
+      "estimatedDays": 4,
+      "estimatedDeliveryDate": "بعد اربع ايام",
+      "shippingCompany": "شمكس",
       "shippingCompanyNotes": "",
       "prepMessage": "في انتظار تأكيد تحويل المحفظة لبدء تحضير الأوردر فوراً.",
-      "walletConfirmed": false,
+      "walletConfirmed": true,
       "source": "website",
       "createdAt": "2026-12-25T23:46:47.672Z",
-      "updatedAt": "2026-12-25T23:46:47.672Z"
+      "updatedAt": "2026-12-25T23:50:21.724Z"
     }
   ],
   "adminAuth": null
