@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:44.222Z",
+  "updatedAt": "2026-12-25T23:10:46.245Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,18 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-magic-rings",
-      "name": "حلقات الوصل المعدنية السحرية (4 حلقات)",
-      "categoryId": "magic-pranks",
-      "price": 220,
-      "stock": 18,
-      "featured": false,
-      "description": "حلقات ستانلس لامعة متوازنة لأداء أشهر خدعة سحرية أمام الجمهور بسلاسة تامة.",
-      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
-      "visualType": "photo",
-      "createdAt": "2026-12-04T10:00:00.000Z"
-    },
     {
       "id": "prod-slime-royal-set",
       "name": "مجموعة السلايم اللامع الفاخر (4 برطمانات)",
