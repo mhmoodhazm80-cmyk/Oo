@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:48.142Z",
+  "updatedAt": "2026-12-25T23:10:51.594Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,18 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-squishy-pack",
-      "name": "مجموعة الاسكوشي الناعم المتنوع",
-      "categoryId": "squishy-slime",
-      "price": 120,
-      "stock": 50,
-      "featured": false,
-      "description": "تشكيلة مجسمات اسكوشي بطيئة الارتداد ومريحة لليد بأشكال محبوبة للأطفال والكبار.",
-      "image": "/src/assets/images/cat_squishy_slime_1798236705615.jpg",
-      "visualType": "photo",
-      "createdAt": "2026-12-06T10:00:00.000Z"
-    },
     {
       "id": "prod-rc-sports-car",
       "name": "عربية سباق ريموت كنترول حمراء (علبة كبيرة)",
