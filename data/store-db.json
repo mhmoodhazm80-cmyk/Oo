@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:11:16.245Z",
+  "updatedAt": "2026-12-25T23:11:18.990Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -26,18 +26,6 @@
       "visualType": "cards-svg",
       "badge": "بناتي",
       "createdAt": "2026-12-12T10:00:00.000Z"
-    },
-    {
-      "id": "prod-acc-pocket-pack",
-      "name": "بوكس رفايع وألعاب جيب مشكل (6 قطع)",
-      "categoryId": "accessories",
-      "price": 110,
-      "stock": 45,
-      "featured": true,
-      "description": "تشكيلة مختارة من الرفايع، الميداليات التفاعلية، وألعاب الجيب السريعة بسعر اقتصادي.",
-      "visualType": "accessories-svg",
-      "badge": "عرض توفير",
-      "createdAt": "2026-12-13T10:00:00.000Z"
     },
     {
       "id": "prod-acc-spinner",
