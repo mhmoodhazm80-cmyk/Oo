@@ -36,7 +36,8 @@ function getGitHubConfig(): GitHubConfig | null {
 }
 
 function getLocalFilePath(): { baseDir: string; resolvedFile: string; relativePath: string } {
-  const baseDir = path.resolve(process.cwd(), 'data');
+  const rootDir = process.env.VERCEL ? '/tmp' : process.cwd();
+  const baseDir = path.resolve(rootDir, 'data');
   const relativePath = sanitizeDbPath(process.env.GITHUB_DB_PATH);
   const fileName = path.basename(relativePath);
   const resolvedFile = path.resolve(baseDir, fileName);

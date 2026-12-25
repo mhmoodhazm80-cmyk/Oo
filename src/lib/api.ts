@@ -53,7 +53,7 @@ export interface AdminDashboardPayload {
 async function parseJson<T>(res: Response): Promise<T> {
   const data = (await res.json().catch(() => ({}))) as T & { error?: string };
   if (!res.ok) {
-    throw new Error(data.error || 'حدث خطأ أثناء الاتصال بالسيرفر.');
+    throw new Error(data.error || `حدث خطأ أثناء الاتصال بالسيرفر (HTTP ${res.status}).`);
   }
   return data;
 }
