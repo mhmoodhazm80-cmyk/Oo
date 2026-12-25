@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:51.594Z",
+  "updatedAt": "2026-12-25T23:10:55.694Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,21 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-rc-sports-car",
-      "name": "عربية سباق ريموت كنترول حمراء (علبة كبيرة)",
-      "categoryId": "cars-boxed",
-      "price": 490,
-      "oldPrice": 590,
-      "stock": 12,
-      "featured": true,
-      "isNew": true,
-      "description": "سيارة سباق مقاس 1:12 بسرعة عالية وتحكم لاسلكي دقيق داخل علبة عرض أنيقة جاهزة للإهداء.",
-      "image": "/src/assets/images/cat_boxed_cars_1798236705760.jpg",
-      "visualType": "photo",
-      "badge": "بوكس كبير",
-      "createdAt": "2026-12-07T10:00:00.000Z"
-    },
     {
       "id": "prod-diecast-suv",
       "name": "سيارة دفع رباعي معدنية مطفية (مقاس 1:18)",
