@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:39.827Z",
+  "updatedAt": "2026-12-25T23:10:41.628Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,18 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-prank-gum-buzzer",
-      "name": "باكدج مقلب اللبان + جرس اليد السحري",
-      "categoryId": "pranks",
-      "price": 95,
-      "stock": 40,
-      "featured": true,
-      "description": "طقم مقالب عملي يضم عبوات لبان الخدعة مع جرس اليد المعدني الكلاسيكي لضحك مضمون.",
-      "image": "/src/assets/images/cat_pranks_box_1798236704408.jpg",
-      "visualType": "photo",
-      "createdAt": "2026-12-02T10:00:00.000Z"
-    },
     {
       "id": "prod-magic-kit-pro",
       "name": "حقيبة مصطفى ساحر الاحترافية",
