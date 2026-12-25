@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:11:20.208Z",
+  "updatedAt": "2026-12-25T23:11:22.158Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -14,20 +14,7 @@
     },
     "defaultPrepMinutes": 30
   },
-  "products": [
-    {
-      "id": "prod-cards-girls",
-      "name": "باكدج كروت بناتي لامعة (إصدار خاص)",
-      "categoryId": "cards",
-      "price": 75,
-      "stock": 55,
-      "featured": false,
-      "description": "كروت لعب وتجميع بناتي بتصاميم جذابة وألوان زاهية مثالية للهدايا والتبادل بين الصديقات.",
-      "visualType": "cards-svg",
-      "badge": "بناتي",
-      "createdAt": "2026-12-12T10:00:00.000Z"
-    }
-  ],
+  "products": [],
   "orders": [],
   "adminAuth": null
 }
