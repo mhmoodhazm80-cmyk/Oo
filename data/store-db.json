@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:11:01.886Z",
+  "updatedAt": "2026-12-25T23:11:08.855Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,18 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-doll-collector",
-      "name": "عروسة أميرة فاخرة بعلبة عرض كبيرة",
-      "categoryId": "dolls-kitchens",
-      "price": 340,
-      "stock": 19,
-      "featured": false,
-      "description": "عروسة بتفاصيل مميزة وفستان كلاسيكي أنيق داخل علبة هدايا شفافة فخمة.",
-      "image": "/src/assets/images/cat_dolls_kitchen_1798236706143.jpg",
-      "visualType": "photo",
-      "createdAt": "2026-12-10T10:00:00.000Z"
-    },
     {
       "id": "prod-cards-boys",
       "name": "باكدج كروت ولادي سوبر (تشكيلة مميزة)",
