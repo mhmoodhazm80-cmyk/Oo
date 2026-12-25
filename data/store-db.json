@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:11:22.158Z",
+  "cacheVersion": "1798242248271",
+  "updatedAt": "2026-12-25T23:44:08.271Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -12,9 +13,131 @@
       "cairo": 50,
       "governorates": 75
     },
-    "defaultPrepMinutes": 30
+    "defaultPrepMinutes": 30,
+    "content": {
+      "brandFirst": "mustafa",
+      "brandSecond": "story",
+      "locationBar": "فرست مول · محطة الطالبية · شارع فيصل",
+      "heroKicker": "mustafa story · فرست مول فيصل",
+      "heroTitle": "أقوى ألعاب السحر والمقالب والهدايا في مكان واحد",
+      "heroDescription": "اكتشف أقسامنا الكاملة من المقالب، الخدع السحرية، الاسكوشي والسلايم، العربيات والألعاب الكبيرة في علب، العرايس والمطابخ، الكروت، والرفايع مع شحن سريع لجميع المحافظات.",
+      "heroPrimaryBtn": "تصفح المنتجات الآن",
+      "heroSecondaryBtn": "مراجعة طلبك",
+      "heroBannerSub": "متاح الآن في فرست مول فيصل وأونلاين",
+      "heroBannerTitle": "ألعاب سحر · مقالب · هدايا كبيرة",
+      "heroBannerBtn": "قسم المقالب السحرية",
+      "categoriesKicker": "أقسام mustafa story",
+      "categoriesTitle": "تصفح الأقسام",
+      "categoriesSubtitle": "اختر القسم المناسب لك لمشاهدة جميع المنتجات المتاحة والأسعار وطلب الأوردر فوراً.",
+      "productsKicker": "المتجر الإلكتروني",
+      "productsTitle": "أحدث المنتجات والعروض",
+      "searchPlaceholder": "ابحث عن لعبة أو مقلب...",
+      "trackKicker": "متابعة فورية لطلبك",
+      "trackTitle": "مراجعة طلب الأوردر",
+      "trackSubtitle": "اكتب كود الطلب الذي ظهر لك بعد الشراء مع رقم موبايلك لتشاهد منتجاتك، التكلفة، شركة الشحن، الوصف، وموعد التجهيز والتسليم.",
+      "contactKicker": "تواصل معنا",
+      "contactTitle": "زورنا في فرست مول — الطالبية فيصل",
+      "address": "الجيزة - شارع فيصل - محطة الطالبية - داخل فرست مول",
+      "mapsUrl": "https://maps.app.goo.gl/Ni9AF6VPbpEfbjyc6?g_st=ic",
+      "whatsappCatalog": "https://wa.me/c/201550350200",
+      "instagramUrl": "https://www.instagram.com/reel/DR2fjIajOQ0/?avpt=NnV3Y3J4OWJtd2Z6",
+      "tiktokUrl": "https://www.tiktok.com/@mostafa.magic3?_r=1&_t=ZS-9CLa1aaVblK",
+      "facebookUrl": "https://www.facebook.com/share/1NSs9CVbo6/?mibextid=wwXIfr",
+      "walletKicker": "تأكيد الأوردر وسرعة التحضير",
+      "walletTitle": "تحويل المحفظة الإلكترونية",
+      "walletDescription": "لتأكيد الأوردر برجاء إرسال اسم العميل ورقم الموبايل والعنوان والأوردر، وللسرعة في التحضير قم بالتحويل على رقم المحفظة:",
+      "orderMsgHeader": "لتأكيد الاوردر برجاء ارسال ⬇️",
+      "orderMsgFooter": "لتاكيد الاوردر وسرعة التحضير حول محفظه علي رقم ده",
+      "footerCopyright": "جميع الحقوق محفوظة لمتجر mustafa story"
+    }
   },
-  "products": [],
+  "categories": [
+    {
+      "id": "pranks",
+      "name": "مقالب",
+      "shortName": "مقالب",
+      "description": "أقوى ألعاب المقالب المضحكة والصناديق المفاجئة للصحبة والهدايا.",
+      "image": "/src/assets/images/cat_pranks_box_1798236704408.jpg",
+      "visualType": "photo",
+      "accentTag": "الأكثر طلباً",
+      "order": 1
+    },
+    {
+      "id": "magic-pranks",
+      "name": "مقالب سحرية",
+      "shortName": "مقالب سحرية",
+      "description": "أدوات خفة اليد والخدع السحرية الاحترافية للمبتدئين والمحترفين.",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "accentTag": "حصري",
+      "order": 2
+    },
+    {
+      "id": "squishy-slime",
+      "name": "جميع أشكال الاسكوشي والسلايم",
+      "shortName": "اسكوشي وسلايم",
+      "description": "سلايم لامع ومقرمش بجميع الألوان مع تشكيلة اسكوشي ناعمة مميزة.",
+      "image": "/src/assets/images/cat_squishy_slime_1798236705615.jpg",
+      "visualType": "photo",
+      "accentTag": "تريند",
+      "order": 3
+    },
+    {
+      "id": "cars-boxed",
+      "name": "جميع أشكال عربيات وألعاب كبيرة (علب)",
+      "shortName": "عربيات وألعاب (علب)",
+      "description": "عربيات ريموت كنترول ومعدنية وألعاب بوكس كبيرة جاهزة للهدايا.",
+      "image": "/src/assets/images/cat_boxed_cars_1798236705760.jpg",
+      "visualType": "photo",
+      "accentTag": "بوكسات هدايا",
+      "order": 4
+    },
+    {
+      "id": "dolls-kitchens",
+      "name": "جميع أشكال عرايس ومطابخ كبيرة",
+      "shortName": "عرايس ومطابخ",
+      "description": "عرايس أنيقة بعلب عرض فاخرة وأطقم مطابخ أطفال كبيرة متكاملة.",
+      "image": "/src/assets/images/cat_dolls_kitchen_1798236706143.jpg",
+      "visualType": "photo",
+      "accentTag": "تشكيلة كبيرة",
+      "order": 5
+    },
+    {
+      "id": "cards",
+      "name": "جميع كروت ولادي وبناتي",
+      "shortName": "كروت ولادي وبناتي",
+      "description": "كروت تجميع وكوتشينة وألعاب جماعية للأولاد والبنات بجودة ممتازة.",
+      "visualType": "cards-svg",
+      "accentTag": "ولادي وبناتي",
+      "order": 6
+    },
+    {
+      "id": "accessories",
+      "name": "رفيع",
+      "shortName": "رفيع",
+      "description": "ميداليات، ألعاب جيب، هدايا سريعة ورفايع متنوعة بأسعار مميزة.",
+      "visualType": "accessories-svg",
+      "accentTag": "أسعار مميزة",
+      "order": 7
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-a35c5ef0",
+      "name": "ولاعه كهرباء",
+      "categoryId": "pranks",
+      "price": 350,
+      "oldPrice": 420,
+      "stock": 100,
+      "featured": true,
+      "isNew": false,
+      "description": "ولاعه كهرباء قويه جدا باس مش مضره علي اي حد وقابله لتغير البطاريه بعد الانتهاء",
+      "image": "/api/media/m-d6cf115e.jpg",
+      "visualType": "photo",
+      "badge": "كملها معدان",
+      "createdAt": "2026-12-25T23:44:08.271Z"
+    }
+  ],
   "orders": [],
   "adminAuth": null
 }
