@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:46.245Z",
+  "updatedAt": "2026-12-25T23:10:48.142Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,20 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-slime-royal-set",
-      "name": "مجموعة السلايم اللامع الفاخر (4 برطمانات)",
-      "categoryId": "squishy-slime",
-      "price": 185,
-      "oldPrice": 230,
-      "stock": 32,
-      "featured": true,
-      "description": "أربعة برطمانات سلايم آمن وملمسه ناعم بألوان الأحمر اللؤلؤي والأبيض اللامع مع إكسسوارات اسكوشي لطيفة.",
-      "image": "/src/assets/images/cat_squishy_slime_1798236705615.jpg",
-      "visualType": "photo",
-      "badge": "تريند",
-      "createdAt": "2026-12-05T10:00:00.000Z"
-    },
     {
       "id": "prod-squishy-pack",
       "name": "مجموعة الاسكوشي الناعم المتنوع",
