@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T23:06:58.077Z",
+  "settings": {
+    "storeName": "مصطفى ساحر",
+    "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
+    "announcement": "لتأكيد الأوردر وسرعة التحضير حول محفظة على 01555503088 · توصيل سريع لجميع المحافظات",
+    "walletNumber": "01555503088",
+    "whatsappNumber": "201550350200",
+    "shippingFees": {
+      "faisal_giza": 35,
+      "cairo": 50,
+      "governorates": 75
+    },
+    "defaultPrepMinutes": 30
+  },
+  "products": [
+    {
+      "id": "prod-prank-box",
+      "name": "صندوق المفاجأة الكلاسيكي للمقالب",
+      "categoryId": "pranks",
+      "price": 165,
+      "oldPrice": 210,
+      "stock": 24,
+      "featured": true,
+      "isNew": true,
+      "description": "صندوق خشبي فاخر بتصميم أنيق يخفي مفاجأة مضحكة لحظة الفتح، مثالي للمقالب مع الأصدقاء.",
+      "image": "/src/assets/images/cat_pranks_box_1798236704408.jpg",
+      "visualType": "photo",
+      "badge": "الأكثر مبيعاً",
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "prod-prank-gum-buzzer",
+      "name": "باكدج مقلب اللبان + جرس اليد السحري",
+      "categoryId": "pranks",
+      "price": 95,
+      "stock": 40,
+      "featured": true,
+      "description": "طقم مقالب عملي يضم عبوات لبان الخدعة مع جرس اليد المعدني الكلاسيكي لضحك مضمون.",
+      "image": "/src/assets/images/cat_pranks_box_1798236704408.jpg",
+      "visualType": "photo",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "prod-magic-kit-pro",
+      "name": "حقيبة مصطفى ساحر الاحترافية",
+      "categoryId": "magic-pranks",
+      "price": 380,
+      "oldPrice": 460,
+      "stock": 15,
+      "featured": true,
+      "isNew": true,
+      "description": "مجموعة متكاملة تضم العصا السحرية، منديل الحرير الأحمر، حلقات الوصل المعدنية، وكوتشينة خدع فاخرة.",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "badge": "حصري",
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "prod-magic-rings",
+      "name": "حلقات الوصل المعدنية السحرية (4 حلقات)",
+      "categoryId": "magic-pranks",
+      "price": 220,
+      "stock": 18,
+      "featured": false,
+      "description": "حلقات ستانلس لامعة متوازنة لأداء أشهر خدعة سحرية أمام الجمهور بسلاسة تامة.",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "prod-slime-royal-set",
+      "name": "مجموعة السلايم اللامع الفاخر (4 برطمانات)",
+      "categoryId": "squishy-slime",
+      "price": 185,
+      "oldPrice": 230,
+      "stock": 32,
+      "featured": true,
+      "description": "أربعة برطمانات سلايم آمن وملمسه ناعم بألوان الأحمر اللؤلؤي والأبيض اللامع مع إكسسوارات اسكوشي لطيفة.",
+      "image": "/src/assets/images/cat_squishy_slime_1798236705615.jpg",
+      "visualType": "photo",
+      "badge": "تريند",
+      "createdAt": "2026-12-05T10:00:00.000Z"
+    },
+    {
+      "id": "prod-squishy-pack",
+      "name": "مجموعة الاسكوشي الناعم المتنوع",
+      "categoryId": "squishy-slime",
+      "price": 120,
+      "stock": 50,
+      "featured": false,
+      "description": "تشكيلة مجسمات اسكوشي بطيئة الارتداد ومريحة لليد بأشكال محبوبة للأطفال والكبار.",
+      "image": "/src/assets/images/cat_squishy_slime_1798236705615.jpg",
+      "visualType": "photo",
+      "createdAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "id": "prod-rc-sports-car",
+      "name": "عربية سباق ريموت كنترول حمراء (علبة كبيرة)",
+      "categoryId": "cars-boxed",
+      "price": 490,
+      "oldPrice": 590,
+      "stock": 12,
+      "featured": true,
+      "isNew": true,
+      "description": "سيارة سباق مقاس 1:12 بسرعة عالية وتحكم لاسلكي دقيق داخل علبة عرض أنيقة جاهزة للإهداء.",
+      "image": "/src/assets/images/cat_boxed_cars_1798236705760.jpg",
+      "visualType": "photo",
+      "badge": "بوكس كبير",
+      "createdAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "prod-diecast-suv",
+      "name": "سيارة دفع رباعي معدنية مطفية (مقاس 1:18)",
+      "categoryId": "cars-boxed",
+      "price": 360,
+      "stock": 20,
+      "featured": false,
+      "description": "مجسم سيارة دفع رباعي أسود مطفي بتفاصيل دقيقة وأبواب تفتح داخل علبة تجميع فاخرة.",
+      "image": "/src/assets/images/cat_boxed_cars_1798236705760.jpg",
+      "visualType": "photo",
+      "createdAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "prod-kitchen-deluxe",
+      "name": "مطبخ الأطفال الكبير المودرن (طقم متكامل)",
+      "categoryId": "dolls-kitchens",
+      "price": 890,
+      "oldPrice": 1050,
+      "stock": 8,
+      "featured": true,
+      "description": "مطبخ ألعاب كبير باللون الأبيض والأسود مع أواني حمراء وفرن وحوض عملي لساعات من اللعب الممتع.",
+      "image": "/src/assets/images/cat_dolls_kitchen_1798236706143.jpg",
+      "visualType": "photo",
+      "badge": "حجم جامبو",
+      "createdAt": "2026-12-09T10:00:00.000Z"
+    },
+    {
+      "id": "prod-doll-collector",
+      "name": "عروسة أميرة فاخرة بعلبة عرض كبيرة",
+      "categoryId": "dolls-kitchens",
+      "price": 340,
+      "stock": 19,
+      "featured": false,
+      "description": "عروسة بتفاصيل مميزة وفستان كلاسيكي أنيق داخل علبة هدايا شفافة فخمة.",
+      "image": "/src/assets/images/cat_dolls_kitchen_1798236706143.jpg",
+      "visualType": "photo",
+      "createdAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "prod-cards-boys",
+      "name": "باكدج كروت ولادي سوبر (تشكيلة مميزة)",
+      "categoryId": "cards",
+      "price": 75,
+      "stock": 60,
+      "featured": true,
+      "isNew": true,
+      "description": "مجموعة كروت تجميع وتحدي للأولاد بطباعة لامعة واضحة وجودة ورق متينة ضد التقطع.",
+      "visualType": "cards-svg",
+      "badge": "ولادي",
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "prod-cards-girls",
+      "name": "باكدج كروت بناتي لامعة (إصدار خاص)",
+      "categoryId": "cards",
+      "price": 75,
+      "stock": 55,
+      "featured": false,
+      "description": "كروت لعب وتجميع بناتي بتصاميم جذابة وألوان زاهية مثالية للهدايا والتبادل بين الصديقات.",
+      "visualType": "cards-svg",
+      "badge": "بناتي",
+      "createdAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "prod-acc-pocket-pack",
+      "name": "بوكس رفايع وألعاب جيب مشكل (6 قطع)",
+      "categoryId": "accessories",
+      "price": 110,
+      "stock": 45,
+      "featured": true,
+      "description": "تشكيلة مختارة من الرفايع، الميداليات التفاعلية، وألعاب الجيب السريعة بسعر اقتصادي.",
+      "visualType": "accessories-svg",
+      "badge": "عرض توفير",
+      "createdAt": "2026-12-13T10:00:00.000Z"
+    },
+    {
+      "id": "prod-acc-spinner",
+      "name": "ميدالية وسبينر معدني فاخر",
+      "categoryId": "accessories",
+      "price": 55,
+      "stock": 70,
+      "featured": false,
+      "description": "رفيعة أنيقة وسلسة الدوران باللون الأسود والأحمر، مناسبة للجيب والمفاتيح.",
+      "visualType": "accessories-svg",
+      "createdAt": "2026-12-14T10:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "code": "MS-1042",
+      "customerName": "أحمد محمود (طلب تجريبي)",
+      "phone": "01000000000",
+      "address": "فيصل - شارع العشرين بجوار فرست مول",
+      "zoneId": "faisal_giza",
+      "zoneLabel": "فيصل / الطالبية / الجيزة",
+      "items": [
+        {
+          "productId": "prod-magic-kit-pro",
+          "name": "حقيبة مصطفى ساحر الاحترافية",
+          "price": 380,
+          "quantity": 1,
+          "categoryId": "magic-pranks"
+        },
+        {
+          "productId": "prod-prank-gum-buzzer",
+          "name": "باكدج مقلب اللبان + جرس اليد السحري",
+          "price": 95,
+          "quantity": 1,
+          "categoryId": "pranks"
+        }
+      ],
+      "subtotal": 475,
+      "shippingFee": 35,
+      "total": 510,
+      "stage": "preparing",
+      "estimatedPrepMinutes": 20,
+      "prepMessage": "جاري تغليف حقيبة الساحر وفحص القطع قبل تسليمها للمندوب.",
+      "walletConfirmed": true,
+      "createdAt": "2026-12-25T11:30:00.000Z",
+      "updatedAt": "2026-12-25T12:00:00.000Z"
+    }
+  ],
+  "adminAuth": null
+}
