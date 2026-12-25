@@ -1,0 +1,6 @@
+{
+  "name": "مصطفى ساحر | Mostafa Magic",
+  "description": "متجر مصطفى ساحر لمنتجات الألعاب السحرية والمقالب والاسكوشي والسلايم والألعاب في فرست مول الطالبية فيصل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
