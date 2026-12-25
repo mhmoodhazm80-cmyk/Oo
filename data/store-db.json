@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:41.628Z",
+  "updatedAt": "2026-12-25T23:10:44.222Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,21 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-magic-kit-pro",
-      "name": "حقيبة مصطفى ساحر الاحترافية",
-      "categoryId": "magic-pranks",
-      "price": 380,
-      "oldPrice": 460,
-      "stock": 15,
-      "featured": true,
-      "isNew": true,
-      "description": "مجموعة متكاملة تضم العصا السحرية، منديل الحرير الأحمر، حلقات الوصل المعدنية، وكوتشينة خدع فاخرة.",
-      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
-      "visualType": "photo",
-      "badge": "حصري",
-      "createdAt": "2026-12-03T10:00:00.000Z"
-    },
     {
       "id": "prod-magic-rings",
       "name": "حلقات الوصل المعدنية السحرية (4 حلقات)",
