@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:06:58.077Z",
+  "updatedAt": "2026-12-25T23:10:36.107Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -197,40 +197,6 @@
       "createdAt": "2026-12-14T10:00:00.000Z"
     }
   ],
-  "orders": [
-    {
-      "code": "MS-1042",
-      "customerName": "أحمد محمود (طلب تجريبي)",
-      "phone": "01000000000",
-      "address": "فيصل - شارع العشرين بجوار فرست مول",
-      "zoneId": "faisal_giza",
-      "zoneLabel": "فيصل / الطالبية / الجيزة",
-      "items": [
-        {
-          "productId": "prod-magic-kit-pro",
-          "name": "حقيبة مصطفى ساحر الاحترافية",
-          "price": 380,
-          "quantity": 1,
-          "categoryId": "magic-pranks"
-        },
-        {
-          "productId": "prod-prank-gum-buzzer",
-          "name": "باكدج مقلب اللبان + جرس اليد السحري",
-          "price": 95,
-          "quantity": 1,
-          "categoryId": "pranks"
-        }
-      ],
-      "subtotal": 475,
-      "shippingFee": 35,
-      "total": 510,
-      "stage": "preparing",
-      "estimatedPrepMinutes": 20,
-      "prepMessage": "جاري تغليف حقيبة الساحر وفحص القطع قبل تسليمها للمندوب.",
-      "walletConfirmed": true,
-      "createdAt": "2026-12-25T11:30:00.000Z",
-      "updatedAt": "2026-12-25T12:00:00.000Z"
-    }
-  ],
+  "orders": [],
   "adminAuth": null
 }
