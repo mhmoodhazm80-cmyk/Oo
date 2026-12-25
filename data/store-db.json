@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:11:13.030Z",
+  "updatedAt": "2026-12-25T23:11:16.245Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,19 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-cards-boys",
-      "name": "باكدج كروت ولادي سوبر (تشكيلة مميزة)",
-      "categoryId": "cards",
-      "price": 75,
-      "stock": 60,
-      "featured": true,
-      "isNew": true,
-      "description": "مجموعة كروت تجميع وتحدي للأولاد بطباعة لامعة واضحة وجودة ورق متينة ضد التقطع.",
-      "visualType": "cards-svg",
-      "badge": "ولادي",
-      "createdAt": "2026-12-11T10:00:00.000Z"
-    },
     {
       "id": "prod-cards-girls",
       "name": "باكدج كروت بناتي لامعة (إصدار خاص)",
