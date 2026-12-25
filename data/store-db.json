@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:10:36.107Z",
+  "updatedAt": "2026-12-25T23:10:39.827Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -15,21 +15,6 @@
     "defaultPrepMinutes": 30
   },
   "products": [
-    {
-      "id": "prod-prank-box",
-      "name": "صندوق المفاجأة الكلاسيكي للمقالب",
-      "categoryId": "pranks",
-      "price": 165,
-      "oldPrice": 210,
-      "stock": 24,
-      "featured": true,
-      "isNew": true,
-      "description": "صندوق خشبي فاخر بتصميم أنيق يخفي مفاجأة مضحكة لحظة الفتح، مثالي للمقالب مع الأصدقاء.",
-      "image": "/src/assets/images/cat_pranks_box_1798236704408.jpg",
-      "visualType": "photo",
-      "badge": "الأكثر مبيعاً",
-      "createdAt": "2026-12-01T10:00:00.000Z"
-    },
     {
       "id": "prod-prank-gum-buzzer",
       "name": "باكدج مقلب اللبان + جرس اليد السحري",
