@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798246566329",
-  "updatedAt": "2026-12-26T00:56:06.329Z",
+  "cacheVersion": "1798246716134",
+  "updatedAt": "2026-12-26T00:58:36.134Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-4819a558",
+      "name": "الكوتشينة العدان",
+      "categoryId": "magic-pranks",
+      "price": 85,
+      "oldPrice": 120,
+      "stock": 50,
+      "featured": true,
+      "isNew": false,
+      "description": "بتحط العدان علي الكرت وبطير ف الهوا",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "badge": "عدان بطير",
+      "createdAt": "2026-12-26T00:58:36.134Z"
+    },
     {
       "id": "prod-f815c281",
       "name": "الكوتشينة الاستك",
