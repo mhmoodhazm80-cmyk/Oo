@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798246414016",
-  "updatedAt": "2026-12-26T00:53:34.016Z",
+  "cacheVersion": "1798246566329",
+  "updatedAt": "2026-12-26T00:56:06.329Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-f815c281",
+      "name": "الكوتشينة الاستك",
+      "categoryId": "magic-pranks",
+      "price": 85,
+      "oldPrice": 120,
+      "stock": 50,
+      "featured": true,
+      "isNew": false,
+      "description": "بتشد الكرت من علي الهوا وبيجي وبيرجع تاني",
+      "image": "/api/media/m-bc59096f.jpg",
+      "visualType": "photo",
+      "badge": "خدع قويه",
+      "createdAt": "2026-12-26T00:56:06.329Z"
+    },
     {
       "id": "prod-e1f07a3e",
       "name": "صندوق قطع أورق الكوتشينة",
