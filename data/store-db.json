@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798256310802",
-  "updatedAt": "2026-12-26T03:38:30.802Z",
+  "cacheVersion": "1798256730247",
+  "updatedAt": "2026-12-26T03:45:30.247Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-f5ae734f",
+      "name": "علبه الكوتشينة الي بتختفي",
+      "categoryId": "magic-pranks",
+      "price": 110,
+      "oldPrice": 170,
+      "stock": 350,
+      "featured": true,
+      "isNew": false,
+      "description": "خدعه الكوتشينة كمله كلها بتختفي مره وحده  قوية جداً",
+      "image": "/api/media/m-80f0afed.jpg",
+      "visualType": "photo",
+      "badge": "خدعة قوية جداً",
+      "createdAt": "2026-12-26T03:45:30.247Z"
+    },
     {
       "id": "prod-48e53674",
       "name": "لعبة الزهر",
