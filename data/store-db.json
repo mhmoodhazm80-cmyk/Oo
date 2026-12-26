@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798247008130",
-  "updatedAt": "2026-12-26T01:03:28.130Z",
+  "cacheVersion": "1798247022351",
+  "updatedAt": "2026-12-26T01:03:42.351Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -144,7 +144,7 @@
       "price": 85,
       "oldPrice": 120,
       "stock": 50,
-      "featured": true,
+      "featured": false,
       "isNew": false,
       "description": "بتحط العدان علي الكرت وبطير ف الهوا",
       "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
