@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798246716134",
-  "updatedAt": "2026-12-26T00:58:36.134Z",
+  "cacheVersion": "1798247008130",
+  "updatedAt": "2026-12-26T01:03:28.130Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-ef99c095",
+      "name": "كوتشينة صيني",
+      "categoryId": "magic-pranks",
+      "price": 150,
+      "oldPrice": 220,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "فيه خدع كتير بل كوتشينة اكتر من ١٥ خدع ف لعبه وحده",
+      "image": "/api/media/m-31319096.jpg",
+      "visualType": "photo",
+      "badge": "اقوه خدع الكوتشينة",
+      "createdAt": "2026-12-26T01:03:28.130Z"
+    },
     {
       "id": "prod-4819a558",
       "name": "الكوتشينة العدان",
