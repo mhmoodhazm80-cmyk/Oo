@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798243215352",
-  "updatedAt": "2026-12-26T00:00:15.352Z",
+  "cacheVersion": "1798243373619",
+  "updatedAt": "2026-12-26T00:02:53.619Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -139,6 +139,38 @@
     }
   ],
   "orders": [
+    {
+      "code": "MS-1493",
+      "customerName": "شس",
+      "phone": "01554567596",
+      "address": "سسشسيشسيشسيشسيشسيصس",
+      "zoneId": "faisal_giza",
+      "zoneLabel": "فيصل / الطالبية / الجيزة",
+      "notes": "سسس",
+      "items": [
+        {
+          "productId": "prod-a35c5ef0",
+          "name": "ولاعه كهرباء",
+          "price": 350,
+          "quantity": 1,
+          "categoryId": "pranks"
+        }
+      ],
+      "subtotal": 350,
+      "shippingFee": 35,
+      "total": 385,
+      "stage": "pending",
+      "estimatedPrepMinutes": 30,
+      "estimatedDays": 1,
+      "estimatedDeliveryDate": "خلال نفس اليوم",
+      "shippingCompany": "",
+      "shippingCompanyNotes": "",
+      "prepMessage": "في انتظار تأكيد تحويل المحفظة لبدء تحضير الأوردر فوراً.",
+      "walletConfirmed": false,
+      "source": "website",
+      "createdAt": "2026-12-26T00:02:53.619Z",
+      "updatedAt": "2026-12-26T00:02:53.619Z"
+    },
     {
       "code": "MS-2275",
       "customerName": "محمود حازم",
