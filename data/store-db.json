@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798245091682",
-  "updatedAt": "2026-12-26T00:31:31.682Z",
+  "cacheVersion": "1798245455922",
+  "updatedAt": "2026-12-26T00:37:35.922Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-9121c14d",
+      "name": "منديل عصاية",
+      "categoryId": "magic-pranks",
+      "price": 85,
+      "oldPrice": 120,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "عصايه سحريه بلاستيكيه قويه وجميل وسهله جدا",
+      "image": "/api/media/m-23a2b848.jpg",
+      "visualType": "photo",
+      "badge": "عصايه بلاستيك قوية",
+      "createdAt": "2026-12-26T00:37:35.922Z"
+    },
     {
       "id": "prod-a35c5ef0",
       "name": "ولاعه كهرباء",
