@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798245455922",
-  "updatedAt": "2026-12-26T00:37:35.922Z",
+  "cacheVersion": "1798245725936",
+  "updatedAt": "2026-12-26T00:42:05.936Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-049de76e",
+      "name": "منديل احمر",
+      "categoryId": "magic-pranks",
+      "price": 75,
+      "oldPrice": 100,
+      "stock": 400,
+      "featured": true,
+      "isNew": false,
+      "description": "خدع المنديل الاحمر من اجمل الخدع وبيكون معاه سر خطير",
+      "image": "/api/media/m-b6156c49.jpg",
+      "visualType": "photo",
+      "badge": "المنديل الاختفاء",
+      "createdAt": "2026-12-26T00:42:05.936Z"
+    },
     {
       "id": "prod-9121c14d",
       "name": "منديل عصاية",
