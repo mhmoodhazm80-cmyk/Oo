@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798247285406",
-  "updatedAt": "2026-12-26T01:08:05.406Z",
+  "cacheVersion": "1798254862864",
+  "updatedAt": "2026-12-26T03:14:22.864Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-52280248",
+      "name": "السنسلةدوالحلقة",
+      "categoryId": "magic-pranks",
+      "price": 85,
+      "oldPrice": 120,
+      "stock": 350,
+      "featured": true,
+      "isNew": false,
+      "description": "اغرب واقوه خدع فريبه الحله بتعمل عقدة ع نفسها بطريقه غريبة جدا وقويه",
+      "image": "/api/media/m-c2e0bbaf.jpg",
+      "visualType": "photo",
+      "badge": "اغرب خدعه",
+      "createdAt": "2026-12-26T03:14:22.864Z"
+    },
     {
       "id": "prod-5f081a71",
       "name": "كوتشينة سبعات",
