@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798247022351",
-  "updatedAt": "2026-12-26T01:03:42.351Z",
+  "cacheVersion": "1798247285406",
+  "updatedAt": "2026-12-26T01:08:05.406Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-5f081a71",
+      "name": "كوتشينة سبعات",
+      "categoryId": "magic-pranks",
+      "price": 150,
+      "oldPrice": 220,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "خدعه قويه بتخفي الارقام وكل حاجه من علي الكرت",
+      "image": "/api/media/m-48be653f.jpg",
+      "visualType": "photo",
+      "badge": "خدعه جميلة وسهلة",
+      "createdAt": "2026-12-26T01:08:05.406Z"
+    },
     {
       "id": "prod-ef99c095",
       "name": "كوتشينة صيني",
