@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798255130784",
-  "updatedAt": "2026-12-26T03:18:50.784Z",
+  "cacheVersion": "1798255359879",
+  "updatedAt": "2026-12-26T03:22:39.879Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-040585b3",
+      "name": "الكتاب السحري",
+      "categoryId": "magic-pranks",
+      "price": 120,
+      "oldPrice": 185,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "خدعه الكتاب السهلة والقوية والممتعة لكل الناس",
+      "image": "/api/media/m-14de9327.jpg",
+      "visualType": "photo",
+      "badge": "خدعه سهله",
+      "createdAt": "2026-12-26T03:22:39.879Z"
+    },
     {
       "id": "prod-2ab59106",
       "name": "عصايه شجره",
