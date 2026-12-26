@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798255606234",
-  "updatedAt": "2026-12-26T03:26:46.234Z",
+  "cacheVersion": "1798255961520",
+  "updatedAt": "2026-12-26T03:32:41.520Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-00527c9d",
+      "name": "عصاية معدان",
+      "categoryId": "magic-pranks",
+      "price": 450,
+      "oldPrice": 575,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "اقوه عصاية معدان خدعة كملها معدان",
+      "image": "/api/media/m-c12a2036.jpg",
+      "visualType": "photo",
+      "badge": "عصاية معدان كامله",
+      "createdAt": "2026-12-26T03:32:41.520Z"
+    },
     {
       "id": "prod-75d7a970",
       "name": "صباع شاش",
