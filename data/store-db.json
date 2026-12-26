@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798245725936",
-  "updatedAt": "2026-12-26T00:42:05.936Z",
+  "cacheVersion": "1798245914517",
+  "updatedAt": "2026-12-26T00:45:14.517Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-e452afb0",
+      "name": "صندوق الكوره",
+      "categoryId": "magic-pranks",
+      "price": 145,
+      "oldPrice": 185,
+      "stock": 100,
+      "featured": true,
+      "isNew": false,
+      "description": "فكره الخدع انك بتغير لون الكوره زي ما هوا بيطلب",
+      "image": "/api/media/m-0db36aa2.jpg",
+      "visualType": "photo",
+      "badge": "خدعه الكوره",
+      "createdAt": "2026-12-26T00:45:14.517Z"
+    },
     {
       "id": "prod-049de76e",
       "name": "منديل احمر",
