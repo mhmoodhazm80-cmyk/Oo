@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798246119953",
-  "updatedAt": "2026-12-26T00:48:39.953Z",
+  "cacheVersion": "1798246414016",
+  "updatedAt": "2026-12-26T00:53:34.016Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-e1f07a3e",
+      "name": "صندوق قطع أورق الكوتشينة",
+      "categoryId": "magic-pranks",
+      "price": 210,
+      "oldPrice": 270,
+      "stock": 50,
+      "featured": true,
+      "isNew": false,
+      "description": "صندوف بتحط فيه كرت مقطع وبيرجع ساليم تاني",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "badge": "بتقطّع الورقة وترجع تاني",
+      "createdAt": "2026-12-26T00:53:34.016Z"
+    },
     {
       "id": "prod-61a84eca",
       "name": "صندوق الموف او الاختفاء",
