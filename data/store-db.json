@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798254862864",
-  "updatedAt": "2026-12-26T03:14:22.864Z",
+  "cacheVersion": "1798255130784",
+  "updatedAt": "2026-12-26T03:18:50.784Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-2ab59106",
+      "name": "عصايه شجره",
+      "categoryId": "magic-pranks",
+      "price": 140,
+      "oldPrice": 210,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "خدعة سهلة وجميل واي حد يقدر يعملها حته لو طفل",
+      "image": "/api/media/m-2c0a0166.jpg",
+      "visualType": "photo",
+      "badge": "خدعه سهله جدا",
+      "createdAt": "2026-12-26T03:18:50.784Z"
+    },
     {
       "id": "prod-52280248",
       "name": "السنسلةدوالحلقة",
