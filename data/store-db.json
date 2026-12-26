@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798255359879",
-  "updatedAt": "2026-12-26T03:22:39.879Z",
+  "cacheVersion": "1798255606234",
+  "updatedAt": "2026-12-26T03:26:46.234Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-75d7a970",
+      "name": "صباع شاش",
+      "categoryId": "magic-pranks",
+      "price": 50,
+      "oldPrice": 85,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "بتلبس ف ايدك الصباع الشاش وبتخدع اي حد  ان في صباعك مسمار",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "badge": "خدعه المسمار الشاش",
+      "createdAt": "2026-12-26T03:26:46.234Z"
+    },
     {
       "id": "prod-040585b3",
       "name": "الكتاب السحري",
