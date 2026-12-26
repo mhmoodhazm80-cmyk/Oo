@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798255961520",
-  "updatedAt": "2026-12-26T03:32:41.520Z",
+  "cacheVersion": "1798256310802",
+  "updatedAt": "2026-12-26T03:38:30.802Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-48e53674",
+      "name": "لعبة الزهر",
+      "categoryId": "magic-pranks",
+      "price": 110,
+      "oldPrice": 160,
+      "stock": 300,
+      "featured": true,
+      "isNew": false,
+      "description": "من اجمل الخدع السحرية وسهلة جداً",
+      "image": "/api/media/m-43a14ac0.jpg",
+      "visualType": "photo",
+      "badge": "خدعت  النرد",
+      "createdAt": "2026-12-26T03:38:30.802Z"
+    },
     {
       "id": "prod-00527c9d",
       "name": "عصاية معدان",
