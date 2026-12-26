@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798245914517",
-  "updatedAt": "2026-12-26T00:45:14.517Z",
+  "cacheVersion": "1798246119953",
+  "updatedAt": "2026-12-26T00:48:39.953Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-61a84eca",
+      "name": "صندوق الموف او الاختفاء",
+      "categoryId": "magic-pranks",
+      "price": 185,
+      "oldPrice": 250,
+      "stock": 200,
+      "featured": true,
+      "isNew": false,
+      "description": "صندوق بيخفي اي حاجه تحطها جوا وبترجع تاني",
+      "image": "/api/media/m-f7662572.jpg",
+      "visualType": "photo",
+      "badge": "صندق الاختفاء",
+      "createdAt": "2026-12-26T00:48:39.953Z"
+    },
     {
       "id": "prod-e452afb0",
       "name": "صندوق الكوره",
