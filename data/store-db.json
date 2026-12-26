@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "cacheVersion": "1798256730247",
-  "updatedAt": "2026-12-26T03:45:30.247Z",
+  "cacheVersion": "1798257279667",
+  "updatedAt": "2026-12-26T03:54:39.667Z",
   "settings": {
     "storeName": "مصطفى ساحر",
     "tagline": "عالم الألعاب السحرية والمقالب — فرست مول فيصل",
@@ -122,6 +122,21 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-1036b480",
+      "name": "قلم الي بخرم الفلوس",
+      "categoryId": "magic-pranks",
+      "price": 250,
+      "oldPrice": 320,
+      "stock": 50,
+      "featured": true,
+      "isNew": false,
+      "description": "انك تخرم الفلو قدام اي حد وترجعها سليمها تاني ده اقوه خدعه ممكن تعملها",
+      "image": "/src/assets/images/cat_magic_tricks_1798236704049.jpg",
+      "visualType": "photo",
+      "badge": "اقوه خدعة",
+      "createdAt": "2026-12-26T03:54:39.667Z"
+    },
     {
       "id": "prod-f5ae734f",
       "name": "علبه الكوتشينة الي بتختفي",
